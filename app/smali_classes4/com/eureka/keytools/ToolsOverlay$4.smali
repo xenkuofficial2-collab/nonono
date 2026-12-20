@@ -3,7 +3,7 @@
 .source "ToolsOverlay.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # annotations
@@ -18,24 +18,21 @@
 
 
 # instance fields
-.field final synthetic val$activity:Landroid/app/Activity;
-
 .field final synthetic val$dialog:Landroid/app/Dialog;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;Landroid/app/Activity;)V
-    .locals 0
+.method constructor <init>(Landroid/app/Dialog;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 140
+    .prologue
+    .line 133
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$dialog:Landroid/app/Dialog;
-
-    iput-object p2, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,19 +41,26 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public onDismiss(Landroid/content/DialogInterface;)V
+    .registers 4
 
-    .line 142
-    iget-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$dialog:Landroid/app/Dialog;
+    .prologue
+    .line 135
+    # getter for: Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
+    invoke-static {}, Lcom/eureka/keytools/ToolsOverlay;->access$200()Landroid/app/Dialog;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    move-result-object v0
 
-    .line 143
-    iget-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$activity:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$dialog:Landroid/app/Dialog;
 
-    invoke-static {p1}, Lcom/eureka/keytools/ToolsOverlay;->access$100(Landroid/app/Activity;)V
+    if-ne v0, v1, :cond_c
 
-    .line 144
+    const/4 v0, 0x0
+
+    # setter for: Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
+    invoke-static {v0}, Lcom/eureka/keytools/ToolsOverlay;->access$202(Landroid/app/Dialog;)Landroid/app/Dialog;
+
+    .line 136
+    :cond_c
     return-void
 .end method

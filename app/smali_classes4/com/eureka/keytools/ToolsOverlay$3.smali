@@ -18,24 +18,25 @@
 
 
 # instance fields
-.field final synthetic val$activity:Landroid/app/Activity;
+.field final synthetic val$a:Landroid/app/Activity;
 
 .field final synthetic val$dialog:Landroid/app/Dialog;
 
 
 # direct methods
 .method constructor <init>(Landroid/app/Dialog;Landroid/app/Activity;)V
-    .locals 0
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 125
+    .prologue
+    .line 114
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$dialog:Landroid/app/Dialog;
 
-    iput-object p2, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$activity:Landroid/app/Activity;
+    iput-object p2, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,18 +46,18 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
-    .line 127
-    iget-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$dialog:Landroid/app/Dialog;
+    .prologue
+    .line 115
+    iget-object v0, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$dialog:Landroid/app/Dialog;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 128
-    iget-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$activity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$a:Landroid/app/Activity;
 
-    invoke-static {p1}, Lcom/eureka/keytools/ToolsOverlay;->access$100(Landroid/app/Activity;)V
+    # invokes: Lcom/eureka/keytools/ToolsOverlay;->openPaletteLab(Landroid/app/Activity;)V
+    invoke-static {v0}, Lcom/eureka/keytools/ToolsOverlay;->access$100(Landroid/app/Activity;)V
 
-    .line 129
     return-void
 .end method

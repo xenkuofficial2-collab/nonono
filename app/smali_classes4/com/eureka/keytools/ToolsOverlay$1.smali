@@ -23,14 +23,15 @@
 
 # direct methods
 .method constructor <init>(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 54
+    .prologue
+    .line 45
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$1;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,11 +42,13 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .registers 2
 
-    .line 55
+    .prologue
+    .line 46
     iget-object v0, p0, Lcom/eureka/keytools/ToolsOverlay$1;->val$activity:Landroid/app/Activity;
 
+    # invokes: Lcom/eureka/keytools/ToolsOverlay;->showOnUiThread(Landroid/app/Activity;)V
     invoke-static {v0}, Lcom/eureka/keytools/ToolsOverlay;->access$000(Landroid/app/Activity;)V
 
     return-void
