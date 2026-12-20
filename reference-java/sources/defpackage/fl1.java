@@ -1,0 +1,6 @@
+package defpackage;
+
+/* loaded from: classes2.dex */
+public interface fl1 {
+    Object rj2oTU(String str);
+}

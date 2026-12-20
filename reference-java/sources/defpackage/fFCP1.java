@@ -1,0 +1,8 @@
+package defpackage;
+
+/* loaded from: classes.dex */
+public interface fFCP1 {
+    static void f6rOkeW(fFCP1 ffcp1) {
+        ((PoseTrack_tDRM0D) ffcp1).ezDzCv6(8, false, true);
+    }
+}

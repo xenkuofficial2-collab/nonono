@@ -1,0 +1,124 @@
+package defpackage;
+
+import org.mozilla.javascript.Context;
+import org.mozilla.javascript.Token;
+
+/* loaded from: classes.dex */
+public abstract class Mq05oTB05 {
+    public static final long AAWjF6fH;
+    public static final long ADIKda;
+    public static final long ETXmI;
+    public static final long HFMOOd6dn;
+    public static final long K9OlLG;
+    public static final long LyrUgTu;
+    public static final long QVd7WzeM;
+    public static final long UgSSdblux;
+    public static final long VqSO4Lt;
+    public static final long ezDzCv6;
+    public static final long f6rOkeW;
+    public static final long l844Z;
+    public static final long pCMOplmOO;
+    public static final /* synthetic */ int qLct9R1Ik = 0;
+    public static final long ul9uLJUM;
+    public static final long wZgCypW;
+    public static final long whjgU;
+    public static final long yzolvGg;
+
+    static {
+        EffectDef_lr.HFMOOd6dn(0);
+        EffectDef_lr.HFMOOd6dn(1);
+        EffectDef_lr.HFMOOd6dn(2);
+        EffectDef_lr.HFMOOd6dn(3);
+        f6rOkeW = EffectDef_lr.HFMOOd6dn(4);
+        EffectDef_lr.HFMOOd6dn(259);
+        whjgU = EffectDef_lr.HFMOOd6dn(260);
+        ezDzCv6 = EffectDef_lr.HFMOOd6dn(261);
+        lwH0w.rGxYDgGQl(262, 263, 280, 281, 282);
+        EffectDef_lr.HFMOOd6dn(283);
+        EffectDef_lr.HFMOOd6dn(5);
+        EffectDef_lr.HFMOOd6dn(6);
+        ul9uLJUM = EffectDef_lr.HFMOOd6dn(19);
+        l844Z = EffectDef_lr.HFMOOd6dn(20);
+        UgSSdblux = EffectDef_lr.HFMOOd6dn(21);
+        HFMOOd6dn = EffectDef_lr.HFMOOd6dn(22);
+        pCMOplmOO = EffectDef_lr.HFMOOd6dn(23);
+        lwH0w.rGxYDgGQl(268, 269, 270, 271, 24);
+        lwH0w.rGxYDgGQl(25, 26, 27, 28, 7);
+        lwH0w.rGxYDgGQl(8, 9, 10, 11, 12);
+        lwH0w.rGxYDgGQl(13, 14, 15, 16, 81);
+        lwH0w.rGxYDgGQl(69, 17, 70, 18, 29);
+        lwH0w.rGxYDgGQl(30, 31, 32, 33, 34);
+        lwH0w.rGxYDgGQl(35, 36, 37, 38, 39);
+        lwH0w.rGxYDgGQl(40, 41, 42, 43, 44);
+        lwH0w.rGxYDgGQl(45, 46, 47, 48, 49);
+        lwH0w.rGxYDgGQl(50, 51, 52, 53, 54);
+        lwH0w.rGxYDgGQl(55, 56, 57, 58, 59);
+        EffectDef_lr.HFMOOd6dn(60);
+        ADIKda = EffectDef_lr.HFMOOd6dn(61);
+        AAWjF6fH = EffectDef_lr.HFMOOd6dn(62);
+        EffectDef_lr.HFMOOd6dn(63);
+        EffectDef_lr.HFMOOd6dn(64);
+        EffectDef_lr.HFMOOd6dn(65);
+        QVd7WzeM = EffectDef_lr.HFMOOd6dn(66);
+        EffectDef_lr.HFMOOd6dn(67);
+        EffectDef_lr.HFMOOd6dn(Token.DOT);
+        ETXmI = EffectDef_lr.HFMOOd6dn(Token.DEC);
+        lwH0w.rGxYDgGQl(Token.FUNCTION, Token.EXPORT, Token.IMPORT, Token.IF, Token.ELSE);
+        EffectDef_lr.HFMOOd6dn(Token.SWITCH);
+        EffectDef_lr.HFMOOd6dn(Token.CASE);
+        EffectDef_lr.HFMOOd6dn(120);
+        EffectDef_lr.HFMOOd6dn(Token.WHILE);
+        yzolvGg = EffectDef_lr.HFMOOd6dn(Token.DO);
+        LyrUgTu = EffectDef_lr.HFMOOd6dn(Token.FOR);
+        lwH0w.rGxYDgGQl(Token.BREAK, 277, 278, 279, 68);
+        lwH0w.rGxYDgGQl(71, 72, 76, 73, 74);
+        lwH0w.rGxYDgGQl(75, 77, 78, 79, 80);
+        EffectDef_lr.HFMOOd6dn(82);
+        EffectDef_lr.HFMOOd6dn(83);
+        EffectDef_lr.HFMOOd6dn(84);
+        wZgCypW = EffectDef_lr.HFMOOd6dn(92);
+        K9OlLG = EffectDef_lr.HFMOOd6dn(93);
+        lwH0w.rGxYDgGQl(94, 95, 96, 97, 98);
+        lwH0w.rGxYDgGQl(99, 100, Token.ASSIGN_SUB, Token.ASSIGN_MUL, Token.ASSIGN_DIV);
+        lwH0w.rGxYDgGQl(Token.ASSIGN_MOD, 105, Token.HOOK, Token.COLON, Token.OR);
+        lwH0w.rGxYDgGQl(Token.AND, 110, 188, 189, 190);
+        lwH0w.rGxYDgGQl(191, 192, 193, 194, 195);
+        lwH0w.rGxYDgGQl(196, 197, 198, 199, Context.VERSION_ES6);
+        lwH0w.rGxYDgGQl(201, 202, 203, Token.CONTINUE, Token.RESERVED);
+        lwH0w.rGxYDgGQl(Token.EMPTY, Token.BLOCK, Token.LABEL, Token.TARGET, Token.LOOP);
+        lwH0w.rGxYDgGQl(Token.EXPR_VOID, Token.EXPR_RESULT, Token.JSR, 140, Token.TYPEOFNAME);
+        lwH0w.rGxYDgGQl(Token.USE_STACK, Token.SETPROP_OP, Token.SETELEM_OP, Token.LOCAL_BLOCK, Token.SET_REF_OP);
+        lwH0w.rGxYDgGQl(Token.DOTDOT, Token.COLONCOLON, Token.XML, 150, Token.XMLATTR);
+        lwH0w.rGxYDgGQl(Token.XMLEND, Token.TO_OBJECT, Token.TO_DOUBLE, Token.GET, Token.SET);
+        EffectDef_lr.HFMOOd6dn(Token.LET);
+        EffectDef_lr.HFMOOd6dn(Token.CONST);
+        EffectDef_lr.HFMOOd6dn(Token.SETCONST);
+        VqSO4Lt = EffectDef_lr.HFMOOd6dn(160);
+        lwH0w.rGxYDgGQl(Token.ARRAYCOMP, Token.LETEXPR, Token.WITHEXPR, Token.VAR, Token.WITH);
+        lwH0w.rGxYDgGQl(85, 86, 130, 87, 88);
+        lwH0w.rGxYDgGQl(89, 90, Token.CATCH, 222, Token.FINALLY);
+        lwH0w.rGxYDgGQl(226, 272, 273, 274, 275);
+        lwH0w.rGxYDgGQl(91, Token.DEBUGGER, Token.COMMENT, Token.GENEXPR, Token.METHOD);
+        lwH0w.rGxYDgGQl(Token.ARROW, Token.YIELD_STAR, 170, Token.TEMPLATE_CHARS, Token.TEMPLATE_LITERAL_SUBST);
+        lwH0w.rGxYDgGQl(Token.TAGGED_TEMPLATE_LITERAL, 174, 175, 176, 177);
+        lwH0w.rGxYDgGQl(178, 179, Context.VERSION_1_8, 181, 182);
+        lwH0w.rGxYDgGQl(183, 184, 185, 186, 187);
+        lwH0w.rGxYDgGQl(204, 205, 206, 207, 208);
+        lwH0w.rGxYDgGQl(209, 210, 211, 212, 213);
+        lwH0w.rGxYDgGQl(214, 215, 216, 217, 218);
+        lwH0w.rGxYDgGQl(219, 220, 221, 223, 224);
+        lwH0w.rGxYDgGQl(276, 225, 229, 230, 231);
+        lwH0w.rGxYDgGQl(232, 233, 234, 235, 236);
+        lwH0w.rGxYDgGQl(237, 238, 239, 240, 241);
+        lwH0w.rGxYDgGQl(242, 243, 244, 245, 246);
+        lwH0w.rGxYDgGQl(247, 248, 249, 250, 251);
+        lwH0w.rGxYDgGQl(252, 253, 254, 255, 256);
+        lwH0w.rGxYDgGQl(257, 258, 264, 265, 266);
+        lwH0w.rGxYDgGQl(267, 284, 285, 286, 287);
+        EffectDef_lr.HFMOOd6dn(288);
+    }
+
+    public static final boolean f6rOkeW(long j, long j2) {
+        return j == j2;
+    }
+}

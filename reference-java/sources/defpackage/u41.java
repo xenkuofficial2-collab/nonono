@@ -1,0 +1,57 @@
+package defpackage;
+
+import java.util.AbstractList;
+import java.util.ListIterator;
+
+/* loaded from: classes2.dex */
+public final class u41 extends y51 implements ListIterator {
+    public final /* synthetic */ int AAWjF6fH;
+    public final /* synthetic */ AbstractList QVd7WzeM;
+
+    /* JADX WARN: 'super' call moved to the top Ads_of the method (can break code semantics) */
+    public /* synthetic */ u41(AbstractList abstractList, ListIterator listIterator, int i) {
+        super(listIterator);
+        this.AAWjF6fH = i;
+        this.QVd7WzeM = abstractList;
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // defpackage.y51
+    public final Object f6rOkeW(Object obj) {
+        switch (this.AAWjF6fH) {
+            case 0:
+                return ((v41) this.QVd7WzeM).AAWjF6fH.apply(obj);
+            default:
+                return ((DataModel_g51) this.QVd7WzeM).AAWjF6fH.apply(obj);
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.ADIKda).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return ((ListIterator) this.ADIKda).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        return f6rOkeW(((ListIterator) this.ADIKda).previous());
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return ((ListIterator) this.ADIKda).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+}

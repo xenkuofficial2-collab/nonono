@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="keyflow_access.xml" />
+        <exclude domain="sharedpref" path="keyflow_entitlements.xml" />
+        <exclude domain="sharedpref" path="keyflaw_firebase_auth.xml" />
+        <exclude domain="sharedpref" path="keyflaw_user_profile.xml" />
+        <exclude domain="sharedpref" path="keyflaw_policy_cache.xml" />
+        <exclude domain="sharedpref" path="keyflaw_auth_overrides.xml" />
+        <exclude domain="sharedpref" path="keyflawx_guard_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="keyflow_access.xml" />
+        <exclude domain="sharedpref" path="keyflow_entitlements.xml" />
+        <exclude domain="sharedpref" path="keyflaw_firebase_auth.xml" />
+        <exclude domain="sharedpref" path="keyflaw_user_profile.xml" />
+        <exclude domain="sharedpref" path="keyflaw_policy_cache.xml" />
+        <exclude domain="sharedpref" path="keyflaw_auth_overrides.xml" />
+        <exclude domain="sharedpref" path="keyflawx_guard_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,73 @@
+{
+  "apk_sha256": "4f2119c0defcd6c264aaab7cd770bd79e530618ff5a73e4e2a548802c804760a",
+  "package": "com.eureka.keytools",
+  "version_name": "1.7.1",
+  "version_code": 46,
+  "dex_files": [
+    {
+      "dex": "classes.dex",
+      "bytes": 12390808,
+      "classes_defined": 6593,
+      "method_ids": 53282,
+      "field_ids": 45664,
+      "strings": 46662,
+      "smali_classes_written": 6592,
+      "declared_methods_written": 46717,
+      "sha256": "d8e5cf5bb1a844463ded3701fb26d8522e0db905d961b818bb15221867171cbd",
+      "dex_version": "039"
+    },
+    {
+      "dex": "classes2.dex",
+      "bytes": 7084736,
+      "classes_defined": 6351,
+      "method_ids": 53097,
+      "field_ids": 28514,
+      "strings": 37561,
+      "smali_classes_written": 6351,
+      "declared_methods_written": 46547,
+      "sha256": "82cc572668699828d6e9cc0df04a32e9a1f2303c80095daf9fc46006281d8c43",
+      "dex_version": "038"
+    },
+    {
+      "dex": "classes3.dex",
+      "bytes": 429604,
+      "classes_defined": 297,
+      "method_ids": 2563,
+      "field_ids": 1746,
+      "strings": 3766,
+      "smali_classes_written": 240,
+      "declared_methods_written": 1106,
+      "sha256": "6d11a894c530eb1ad6de2a700d662c9d3180f82db952ca597d444b20875f02cd",
+      "dex_version": "038"
+    },
+    {
+      "dex": "classes4.dex",
+      "bytes": 36864,
+      "classes_defined": 26,
+      "method_ids": 291,
+      "field_ids": 78,
+      "strings": 563,
+      "smali_classes_written": 26,
+      "declared_methods_written": 110,
+      "sha256": "2f7a82c7a6fd607ee8f6d90a57569ee6837e78402cda44ce7ab0b8d4427be7c7",
+      "dex_version": "035"
+    }
+  ],
+  "total_class_definitions": 13267,
+  "classes_disassembled": 13209,
+  "classes_filtered": 58,
+  "total_declared_methods": 94750,
+  "declared_methods_indexed_and_disassembled": 94480,
+  "methods_filtered": 270,
+  "total_declared_fields": 72138,
+  "fields_filtered": 215,
+  "extracted_non_dex_entries": 457,
+  "extracted_non_dex_bytes": 108645558,
+  "smali_text_files": 13209,
+  "smali_text_bytes": 131339817,
+  "unknown_opcode_fallbacks": 0,
+  "decompile_failures": 0,
+  "native_libraries_disassembled": 12,
+  "native_assembly_text_bytes": 327025986,
+  "native_disassembly_failures": 0
+}

@@ -1,0 +1,189 @@
+package defpackage;
+
+/* loaded from: classes.dex */
+public abstract class QHaOL extends WPeoRG {
+    public final int LjzdkTaiR = t4i8nQeR.l844Z(this);
+    public WPeoRG kYyJL6z;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1, types: [WPeoRG] */
+    /* JADX WARN: Type inference failed for: r2v5 */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    public final void MknLd6D(int i, boolean Ads_z) {
+        WPeoRG wPeoRG;
+        int i2 = this.QVd7WzeM;
+        this.QVd7WzeM = i;
+        if (i2 != i) {
+            WPeoRG wPeoRG2 = this.ADIKda;
+            if (wPeoRG2 == this) {
+                this.ETXmI = i;
+            }
+            boolean z2 = this.v1apS;
+            ?? r2 = this;
+            if (z2) {
+                while (r2 != 0) {
+                    i |= r2.QVd7WzeM;
+                    r2.QVd7WzeM = i;
+                    if (r2 == wPeoRG2) {
+                        break;
+                    } else {
+                        r2 = r2.yzolvGg;
+                    }
+                }
+                if (Ads_z && r2 == wPeoRG2) {
+                    i = t4i8nQeR.UgSSdblux(wPeoRG2);
+                    wPeoRG2.QVd7WzeM = i;
+                }
+                int i3 = i | ((r2 == 0 || (wPeoRG = r2.LyrUgTu) == null) ? 0 : wPeoRG.ETXmI);
+                for (WPeoRG wPeoRG3 = r2; wPeoRG3 != null; wPeoRG3 = wPeoRG3.yzolvGg) {
+                    i3 |= wPeoRG3.QVd7WzeM;
+                    wPeoRG3.ETXmI = i3;
+                }
+            }
+        }
+    }
+
+    public final sBrs9isV1 SVzd8(sBrs9isV1 sbrs9isv1) {
+        WPeoRG wPeoRG = ((WPeoRG) sbrs9isv1).ADIKda;
+        if (wPeoRG != sbrs9isv1) {
+            WPeoRG wPeoRG2 = sbrs9isv1 instanceof WPeoRG ? (WPeoRG) sbrs9isv1 : null;
+            WPeoRG wPeoRG3 = wPeoRG2 != null ? wPeoRG2.yzolvGg : null;
+            if (wPeoRG != this.ADIKda || !EffectDef_kpF3wsvz.efpUr(wPeoRG3, this)) {
+                Analytics_xd5R7wH.UgSSdblux("Cannot delegate to an already delegated node");
+                return null;
+            }
+        } else {
+            if (wPeoRG.v1apS) {
+                C7CkTP.whjgU("Cannot delegate to an already attached node");
+            }
+            wPeoRG.kpJ6UDC(this.ADIKda);
+            int i = this.QVd7WzeM;
+            int UgSSdblux = t4i8nQeR.UgSSdblux(wPeoRG);
+            wPeoRG.QVd7WzeM = UgSSdblux;
+            int i2 = this.QVd7WzeM;
+            int i3 = UgSSdblux & 2;
+            if (i3 != 0 && (i2 & 2) != 0 && !(this instanceof iYGErAw52)) {
+                C7CkTP.whjgU("Delegating to multiple LayoutModifierNodes without the delegating node implementing LayoutModifierNode itself Net_is not allowed.\nDelegating Node: " + this + "\nDelegate Node: " + wPeoRG);
+            }
+            wPeoRG.LyrUgTu = this.kYyJL6z;
+            this.kYyJL6z = wPeoRG;
+            wPeoRG.yzolvGg = this;
+            MknLd6D(UgSSdblux | this.QVd7WzeM, false);
+            if (this.v1apS) {
+                if (i3 == 0 || (i & 2) != 0) {
+                    pKfbhz1(this.K9OlLG);
+                } else {
+                    wCoRN wcorn = EffectDef_ts0.tGbU5au(this).HyZdy;
+                    this.ADIKda.pKfbhz1(null);
+                    wcorn.QVd7WzeM();
+                }
+                wPeoRG.s58UT5AXy();
+                wPeoRG.WAs82OgJ();
+                if (!wPeoRG.v1apS) {
+                    C7CkTP.whjgU("autoInvalidateInsertedNode called on unattached node");
+                }
+                t4i8nQeR.f6rOkeW(wPeoRG, -1, 1);
+            }
+        }
+        return sbrs9isv1;
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void WAs82OgJ() {
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.WAs82OgJ();
+        }
+        super.WAs82OgJ();
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void f8UnRI8() {
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.f8UnRI8();
+        }
+        super.f8UnRI8();
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void kpJ6UDC(WPeoRG wPeoRG) {
+        this.ADIKda = wPeoRG;
+        for (WPeoRG wPeoRG2 = this.kYyJL6z; wPeoRG2 != null; wPeoRG2 = wPeoRG2.LyrUgTu) {
+            wPeoRG2.kpJ6UDC(wPeoRG);
+        }
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void mGCpGuKJ() {
+        super.mGCpGuKJ();
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.mGCpGuKJ();
+        }
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void pKfbhz1(S5IhT s5IhT) {
+        this.K9OlLG = s5IhT;
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.pKfbhz1(s5IhT);
+        }
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void s58UT5AXy() {
+        super.s58UT5AXy();
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.pKfbhz1(this.K9OlLG);
+            if (!wPeoRG.v1apS) {
+                wPeoRG.s58UT5AXy();
+            }
+        }
+    }
+
+    public final void tDwmhV29(sBrs9isV1 sbrs9isv1) {
+        WPeoRG wPeoRG = null;
+        for (WPeoRG wPeoRG2 = this.kYyJL6z; wPeoRG2 != null; wPeoRG2 = wPeoRG2.LyrUgTu) {
+            if (wPeoRG2 == sbrs9isv1) {
+                boolean Ads_z = wPeoRG2.v1apS;
+                if (Ads_z) {
+                    MnV6U717 mnV6U717 = t4i8nQeR.f6rOkeW;
+                    if (!Ads_z) {
+                        C7CkTP.whjgU("autoInvalidateRemovedNode called on unattached node");
+                    }
+                    t4i8nQeR.f6rOkeW(wPeoRG2, -1, 2);
+                    wPeoRG2.mGCpGuKJ();
+                    wPeoRG2.f8UnRI8();
+                }
+                wPeoRG2.kpJ6UDC(wPeoRG2);
+                wPeoRG2.ETXmI = 0;
+                WPeoRG wPeoRG3 = wPeoRG2.LyrUgTu;
+                if (wPeoRG == null) {
+                    this.kYyJL6z = wPeoRG3;
+                } else {
+                    wPeoRG.LyrUgTu = wPeoRG3;
+                }
+                wPeoRG2.LyrUgTu = null;
+                wPeoRG2.yzolvGg = null;
+                int i = this.QVd7WzeM;
+                int UgSSdblux = t4i8nQeR.UgSSdblux(this);
+                MknLd6D(UgSSdblux, true);
+                if (this.v1apS && (i & 2) != 0 && (UgSSdblux & 2) == 0) {
+                    wCoRN wcorn = EffectDef_ts0.tGbU5au(this).HyZdy;
+                    this.ADIKda.pKfbhz1(null);
+                    wcorn.QVd7WzeM();
+                    return;
+                }
+                return;
+            }
+            wPeoRG = wPeoRG2;
+        }
+        Analytics_hLre3N.QVd7WzeM(sbrs9isv1, "Could not find delegate: ");
+    }
+
+    @Override // defpackage.WPeoRG
+    public final void xBmcM() {
+        super.xBmcM();
+        for (WPeoRG wPeoRG = this.kYyJL6z; wPeoRG != null; wPeoRG = wPeoRG.LyrUgTu) {
+            wPeoRG.xBmcM();
+        }
+    }
+}

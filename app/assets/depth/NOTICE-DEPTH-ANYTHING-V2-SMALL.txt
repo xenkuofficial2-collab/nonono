@@ -1,0 +1,19 @@
+Depth Anything V2 Small — LiteRT model
+
+Model: litert-community/depth-anything-v2-small
+Model revision: 178427e448dbf4da93b1e7b1b2abc103ad329bd6
+File: tflite/depth_anything_v2_small_wi8_afp32.tflite
+SHA-256: f74509422e4a9270a354b249a9193abdd4903354be63701262238a7f4b869611
+
+Original model: Depth Anything V2 Small, by Lihe Yang, Bingyi Kang, Zilong
+Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and Hengshuang Zhao.
+Original project: https://github.com/DepthAnything/Depth-Anything-V2
+LiteRT conversion: https://huggingface.co/litert-community/depth-anything-v2-small
+
+License: Apache License, Version 2.0. The full license is distributed in
+LICENSE-DEPTH-ANYTHING-V2-SMALL.txt.
+
+This model estimates relative monocular depth, not calibrated distance in
+meters. It uses a fixed RGB input of 686x518, normalized with ImageNet mean
+and standard deviation. The existing KeyflawX detailed inference path uses
+the matching 686x518 NCHW preprocessing and requests FP32 GPU precision.

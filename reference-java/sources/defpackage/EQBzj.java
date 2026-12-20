@@ -1,0 +1,28 @@
+package defpackage;
+
+import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+
+/* loaded from: classes2.dex */
+public final class EQBzj extends diB1FebI9 {
+    public final /* synthetic */ int ETXmI;
+
+    /* JADX WARN: 'super' call moved to the top Ads_of the method (can break code semantics) */
+    public /* synthetic */ EQBzj(HOSPPx hOSPPx, pvwaZB pvwazb, int i) {
+        super(hOSPPx, pvwazb);
+        this.ETXmI = i;
+    }
+
+    @Override // defpackage.diB1FebI9
+    public void VyNX2(Bundle bundle, Bundle bundle2) {
+        switch (this.ETXmI) {
+            case 1:
+                super.VyNX2(bundle, bundle2);
+                this.AAWjF6fH.ezDzCv6((ParcelFileDescriptor) bundle.getParcelable("chunk_file_descriptor"));
+                break;
+            default:
+                super.VyNX2(bundle, bundle2);
+                break;
+        }
+    }
+}

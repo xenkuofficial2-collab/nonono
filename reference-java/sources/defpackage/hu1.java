@@ -1,0 +1,6 @@
+package defpackage;
+
+/* loaded from: classes2.dex */
+public final class hu1 {
+    public static final hu1 f6rOkeW = new hu1();
+}

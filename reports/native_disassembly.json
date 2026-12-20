@@ -1,0 +1,98 @@
+[
+  {
+    "path": "armeabi-v7a/libandroidx.graphics.path.so",
+    "returncode": 0,
+    "input_bytes": 7252,
+    "asm_bytes": 43977,
+    "seconds": 0.04,
+    "error": ""
+  },
+  {
+    "path": "armeabi-v7a/libLiteRt.so",
+    "returncode": 0,
+    "input_bytes": 3653808,
+    "asm_bytes": 40010012,
+    "seconds": 3.2,
+    "error": ""
+  },
+  {
+    "path": "armeabi-v7a/libLiteRtClGlAccelerator.so",
+    "returncode": 0,
+    "input_bytes": 2299396,
+    "asm_bytes": 20788074,
+    "seconds": 1.42,
+    "error": ""
+  },
+  {
+    "path": "armeabi-v7a/libmediapipe_tasks_jni.so",
+    "returncode": 0,
+    "input_bytes": 7405024,
+    "asm_bytes": 72698795,
+    "seconds": 4.26,
+    "error": ""
+  },
+  {
+    "path": "armeabi-v7a/libdatastore_shared_counter.so",
+    "returncode": 0,
+    "input_bytes": 4416,
+    "asm_bytes": 8730,
+    "seconds": 0.01,
+    "error": ""
+  },
+  {
+    "path": "armeabi-v7a/liblitert_jni.so",
+    "returncode": 0,
+    "input_bytes": 323316,
+    "asm_bytes": 2658761,
+    "seconds": 0.21,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/libandroidx.graphics.path.so",
+    "returncode": 0,
+    "input_bytes": 10096,
+    "asm_bytes": 42391,
+    "seconds": 0.01,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/libLiteRt.so",
+    "returncode": 0,
+    "input_bytes": 5629696,
+    "asm_bytes": 56275188,
+    "seconds": 2.38,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/libLiteRtClGlAccelerator.so",
+    "returncode": 0,
+    "input_bytes": 3253024,
+    "asm_bytes": 24211183,
+    "seconds": 1.13,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/libmediapipe_tasks_jni.so",
+    "returncode": 0,
+    "input_bytes": 10533648,
+    "asm_bytes": 106727371,
+    "seconds": 4.43,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/libdatastore_shared_counter.so",
+    "returncode": 0,
+    "input_bytes": 7112,
+    "asm_bytes": 15293,
+    "seconds": 0.01,
+    "error": ""
+  },
+  {
+    "path": "arm64-v8a/liblitert_jni.so",
+    "returncode": 0,
+    "input_bytes": 529280,
+    "asm_bytes": 3546211,
+    "seconds": 0.12,
+    "error": ""
+  }
+]

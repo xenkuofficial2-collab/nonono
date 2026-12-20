@@ -1,0 +1,20 @@
+package defpackage;
+
+/* loaded from: classes.dex */
+public final class ysOoJCZ7 extends ZoQjxgQI {
+    public IGCTEN AAWjF6fH;
+    public HZG6iE9 ADIKda;
+    public MLInfer_zvu5c ETXmI;
+    public int K9OlLG;
+    public float LyrUgTu;
+    public DataModel_fWKegs QVd7WzeM;
+    public /* synthetic */ Object wZgCypW;
+    public NwW454 yzolvGg;
+
+    @Override // defpackage.NiMjmtpSR
+    public final Object invokeSuspend(Object obj) {
+        this.wZgCypW = obj;
+        this.K9OlLG |= Integer.MIN_VALUE;
+        return StY3WZPBH.l844Z(null, 0L, null, this);
+    }
+}

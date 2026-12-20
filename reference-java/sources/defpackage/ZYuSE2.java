@@ -1,0 +1,13 @@
+package defpackage;
+
+/* loaded from: classes.dex */
+public final class ZYuSE2 {
+    public float ezDzCv6;
+    public final PoseTrack_aKkBB3WU f6rOkeW;
+    public WorkMgr_kKz4q ul9uLJUM;
+    public long whjgU = WbezOwy.whjgU(0, 0, 0, 15);
+
+    public ZYuSE2(PoseTrack_aKkBB3WU akkbb3wu) {
+        this.f6rOkeW = akkbb3wu;
+    }
+}

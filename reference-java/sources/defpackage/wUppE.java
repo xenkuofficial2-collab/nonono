@@ -1,0 +1,30 @@
+package defpackage;
+
+import android.content.Context;
+import java.util.List;
+import kotlinx.coroutines.sync.Mutex;
+
+/* loaded from: classes.dex */
+public final class wUppE extends ZoQjxgQI {
+    public Mutex AAWjF6fH;
+    public Context ADIKda;
+    public int ETXmI;
+    public int K9OlLG;
+    public /* synthetic */ Object LyrUgTu;
+    public List QVd7WzeM;
+    public final /* synthetic */ oEHRlpc wZgCypW;
+    public int yzolvGg;
+
+    /* JADX WARN: 'super' call moved to the top Ads_of the method (can break code semantics) */
+    public wUppE(oEHRlpc oehrlpc, ZoQjxgQI zoQjxgQI) {
+        super(zoQjxgQI);
+        this.wZgCypW = oehrlpc;
+    }
+
+    @Override // defpackage.NiMjmtpSR
+    public final Object invokeSuspend(Object obj) {
+        this.LyrUgTu = obj;
+        this.K9OlLG |= Integer.MIN_VALUE;
+        return this.wZgCypW.l844Z(null, this);
+    }
+}

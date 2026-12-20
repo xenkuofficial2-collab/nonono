@@ -1,0 +1,88 @@
+version: 2.10.0
+apkFileName: renamed_unsigned.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 36
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 46
+  versionName: 1.7.1
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  ai-delivery.properties: 8
+  asset-delivery.properties: 8
+  billing.properties: 8
+  client_analytics.proto: 8
+  core-common.properties: 8
+  DebugProbesKt.bin: 8
+  firebase-encoders-proto.properties: 8
+  firebase-encoders.properties: 8
+  firebase-measurement-connector.properties: 8
+  hsdp.properties: 8
+  play-services-ads-api.properties: 8
+  play-services-ads-identifier.properties: 8
+  play-services-ads.properties: 8
+  play-services-appset.properties: 8
+  play-services-base.properties: 8
+  play-services-basement.properties: 8
+  play-services-location.properties: 8
+  play-services-measurement-base.properties: 8
+  play-services-measurement-sdk-api.properties: 8
+  play-services-places-placereport.properties: 8
+  play-services-tasks.properties: 8
+  user-messaging-platform.properties: 8
+  google/protobuf/any.proto: 8
+  google/protobuf/api.proto: 8
+  google/protobuf/duration.proto: 8
+  google/protobuf/empty.proto: 8
+  google/protobuf/field_mask.proto: 8
+  google/protobuf/source_context.proto: 8
+  google/protobuf/struct.proto: 8
+  google/protobuf/timestamp.proto: 8
+  google/protobuf/type.proto: 8
+  google/protobuf/wrappers.proto: 8
+  org/mozilla/javascript/resources/Messages.properties: 8
+  org/mozilla/javascript/resources/Messages_en.properties: 8
+  org/mozilla/javascript/resources/Messages_fr.properties: 8
+  org/mozilla/javascript/tools/debugger/test.js: 8
+  org/mozilla/javascript/tools/resources/Messages.properties: 8
+doNotCompress:
+- classes3.dex
+- resources.arsc
+- classes2.dex
+- classes.dex
+- webp
+- png
+- META-INF/services/t0Rqvn
+- META-INF/services/dn1CUU
+- lib/armeabi-v7a/libkeyflow_identity.so
+- lib/armeabi-v7a/libkeyflaw_guard.so
+- lib/armeabi-v7a/libdatastore_shared_counter.so
+- lib/armeabi-v7a/libLiteRtClGlAccelerator.so
+- lib/armeabi-v7a/libandroidx.graphics.path.so
+- lib/armeabi-v7a/liblitert_jni.so
+- lib/armeabi-v7a/libLiteRt.so
+- lib/armeabi-v7a/libmediapipe_tasks_jni.so
+- lib/arm64-v8a/libkeyflow_identity.so
+- lib/arm64-v8a/libkeyflaw_guard.so
+- lib/arm64-v8a/libdatastore_shared_counter.so
+- lib/arm64-v8a/libLiteRtClGlAccelerator.so
+- lib/arm64-v8a/libandroidx.graphics.path.so
+- lib/arm64-v8a/liblitert_jni.so
+- lib/arm64-v8a/libLiteRt.so
+- lib/arm64-v8a/libmediapipe_tasks_jni.so
+- assets/roto/magic_touch.tflite
+- assets/depth/depth_fast.tflite
+- assets/depth/depth_model.tflite
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- jpg
