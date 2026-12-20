@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildSaved()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 374
+    .line 558
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$22;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,34 +37,32 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 7
+    .registers 4
 
     .prologue
-    .line 375
+    .line 558
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$22;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    const-string v1, "application/json"
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$22;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    const-string v2, "saved-palettes.json"
+    # getter for: Ldev/palettelab/PaletteLabPanel;->pv:I
+    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$3200(Ldev/palettelab/PaletteLabPanel;)I
 
-    iget-object v3, p0, Ldev/palettelab/PaletteLabPanel$22;->this$0:Ldev/palettelab/PaletteLabPanel;
+    move-result v1
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->savedJson()Ljava/lang/String;
-    invoke-static {v3}, Ldev/palettelab/PaletteLabPanel;->access$2700(Ldev/palettelab/PaletteLabPanel;)Ljava/lang/String;
+    add-int/lit8 v1, v1, 0x4
 
-    move-result-object v3
+    add-int/lit8 v1, v1, -0x1
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->UTF8:Ljava/nio/charset/Charset;
-    invoke-static {}, Ldev/palettelab/PaletteLabPanel;->access$000()Ljava/nio/charset/Charset;
+    rem-int/lit8 v1, v1, 0x4
 
-    move-result-object v4
+    # setter for: Ldev/palettelab/PaletteLabPanel;->pv:I
+    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$3202(Ldev/palettelab/PaletteLabPanel;I)I
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$22;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    move-result-object v3
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->saveFile(Ljava/lang/String;Ljava/lang/String;[B)V
-    invoke-static {v0, v1, v2, v3}, Ldev/palettelab/PaletteLabPanel;->access$2500(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;Ljava/lang/String;[B)V
+    # invokes: Ldev/palettelab/PaletteLabPanel;->drawEditorLight()V
+    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$2800(Ldev/palettelab/PaletteLabPanel;)V
 
     return-void
 .end method

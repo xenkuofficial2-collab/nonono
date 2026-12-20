@@ -11,12 +11,10 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
-import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
 import android.text.InputType;
@@ -30,7 +28,6 @@ import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
@@ -48,40 +45,54 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONArray;
 
+/** Palette Lab: detect the shapes and colours in the editor, then explore palettes built around them. */
 public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivity.Callback {
     private final Activity host;
     private View rootView;
     public PaletteLabPanel(Activity host) { super(host, android.R.style.Theme_Material); this.host = host; }
     public Activity host() { return host; }
+
     private static final int REQ_SAVE = 1, REQ_PHOTO = 2, REQ_IMPORT = 3;
-    private static final int BG = 0xFF101114, SURF = 0xFF1B1C20, SURF2 = 0xFF26272D, TXT = 0xFFEDEDED, DIM = 0xFF9A9CA5;
+    private static final int P_DETECT = 0, P_DISCOVER = 1, P_EDITOR = 2, P_SAVED = 3;
+    private static final int BG = Zen.SUMI, SURF = Zen.SUMI2, FIELD = Zen.SUMI3, TXT = Zen.KINARI, DIM = Zen.NEZUMI, LINE = Zen.LINE, SHU = Zen.SHU;
     private static final int MAX_SAVED = 200;
     private static final Charset UTF8 = Charset.forName("UTF-8");
 
     private final Handler ui = new Handler();
     private SharedPreferences prefs;
+    private Runnable scanner, areaRequester;
 
-    // state (mirrors palette.html)
+    // state
     private String base = "#e53935";
     private List<PaletteCore.Palette> all = new ArrayList<PaletteCore.Palette>();
     private String mood = "All";
     private int size = 0, shown = 40, sel = 0, pv = 0;
     private List<String> cur = new ArrayList<String>(Arrays.asList("#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5"));
     private List<List<String>> saved = new ArrayList<List<String>>();
-    private int accent = 0xFFE53935, onAccent = Color.WHITE;
     private int genSeq = 0;
-    private boolean packReady = false, busy = false, setting = false;
+    private boolean packReady = false, setting = false;
     private final Map<String, List<PaletteCore.Palette>> cache = new LinkedHashMap<String, List<PaletteCore.Palette>>() {
         @Override protected boolean removeEldestEntry(Map.Entry<String, List<PaletteCore.Palette>> e) { return size() > 6; }
     };
 
+    // scan state
+    private Bitmap scanBmp;
+    private Detector.Result scanRes;
+    private int selRegion = -1;
+    private int scanSeq = 0;
+
     // views
     private FrameLayout content;
-    private View[] pages = new View[3];
-    private TextView[] tabs = new TextView[3];
-    private View baseSwatch;
+    private View[] pages = new View[4];
+    private LinearLayout[] tabs = new LinearLayout[4];
+    private View[] tabMark = new View[4];
+    private TextView[] tabKanji = new TextView[4], tabName = new TextView[4];
+    private View baseSwatch, pickSwatch;
+    private TextView pickHex, scanStatus, mapEmpty, shapesHint, useAsPalette;
     private EditText hexField;
-    private ImageView photo;
+    private ShapeMapView map;
+    private LinearLayout shapeRow;
+    private StripView shareBar;
     private LinearLayout moodRow, sizeRow;
     private TextView countText, moreBtn;
     private ListView discoverList, savedList;
@@ -97,6 +108,87 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
     private float dp(float v) { return v * getResources().getDisplayMetrics().density; }
     private int dpi(float v) { return (int) (dp(v) + .5f); }
 
+    // ================= entry points used by the dock =================
+
+    public void setScanner(Runnable r) { scanner = r; }
+    public void setAreaRequester(Runnable r) { areaRequester = r; }
+
+    /** The canvas area you drew last time (fractions of the editor window), or null. */
+    public float[] savedCrop() {
+        String v = prefs == null ? null : prefs.getString("crop", null);
+        if (v == null) return null;
+        try {
+            String[] p = v.split(",");
+            float[] f = new float[4];
+            for (int i = 0; i < 4; i++) f[i] = Float.parseFloat(p[i]);
+            if (f[2] - f[0] < 0.05f || f[3] - f[1] < 0.05f) return null;
+            return f;
+        } catch (Throwable t) { return null; }
+    }
+
+    /** The preview could not be located (or you asked to set the area): draw a box around your canvas. */
+    public void useFullFrame(final Bitmap full) {
+        if (full == null) { scanStatus.setText("Could not read the editor. Try Photo instead."); return; }
+        ++scanSeq;
+        scanBmp = full;
+        scanRes = null;
+        selRegion = -1;
+        mapEmpty.setVisibility(View.GONE);
+        shapeRow.removeAllViews();
+        shareBar.setColors(null, null);
+        useAsPalette.setVisibility(View.GONE);
+        shapesHint.setText("");
+        scanStatus.setText("Drag a box around your canvas, then lift your finger. It is remembered.");
+        map.setScan(full, null);
+        map.setCropMode(true, new ShapeMapView.CropListener() {
+            public void onCrop(int x0, int y0, int x1, int y1) {
+                int W = full.getWidth(), H = full.getHeight();
+                prefs.edit().putString("crop", (x0 / (float) W) + "," + (y0 / (float) H) + "," + (x1 / (float) W) + "," + (y1 / (float) H)).apply();
+                map.setCropMode(false, null);
+                try { useScan(Bitmap.createBitmap(full, x0, y0, Math.max(1, Math.min(W - x0, x1 - x0)), Math.max(1, Math.min(H - y0, y1 - y0))), "Editor (your area)"); }
+                catch (Throwable t) { scanStatus.setText("That box did not work. Try again."); }
+            }
+        });
+        showPage(P_DETECT);
+    }
+
+    public void scanStarted() {
+        if (scanStatus != null) scanStatus.setText("Scanning the editor\u2026");
+    }
+
+    /** Receives the editor preview (or a photo). Detection runs off the UI thread. */
+    public void useScan(final Bitmap b, final String label) {
+        if (b == null) {
+            if (scanStatus != null) scanStatus.setText("Could not read the editor. Try Photo instead.");
+            return;
+        }
+        final int seq = ++scanSeq;
+        new Thread(new Runnable() {
+            public void run() {
+                int w = b.getWidth(), h = b.getHeight();
+                int[] px = new int[w * h];
+                b.getPixels(px, 0, w, 0, 0, w, h);
+                final Detector.Result r = Detector.run(px, w, h);
+                Bitmap crop = b;
+                if (r.cropW < w || r.cropH < h) {
+                    try {
+                        int x = Math.max(0, Math.min(w - 1, r.cropX)), y = Math.max(0, Math.min(h - 1, r.cropY));
+                        crop = Bitmap.createBitmap(b, x, y, Math.max(1, Math.min(w - x, r.cropW)), Math.max(1, Math.min(h - y, r.cropH)));
+                    } catch (Throwable t) { crop = b; }
+                }
+                final Bitmap shown = crop;
+                ui.post(new Runnable() { public void run() { if (seq == scanSeq) applyScan(shown, r, label); } });
+            }
+        }).start();
+    }
+
+    /** Returns true if it consumed Back. */
+    public boolean handleBack() {
+        if (page == P_EDITOR || page == P_SAVED) { showPage(P_DISCOVER); return true; }
+        if (page == P_DISCOVER) { showPage(P_DETECT); return true; }
+        return false;
+    }
+
     public View create() {
         prefs = getSharedPreferences("palettelab", MODE_PRIVATE);
         loadSaved();
@@ -104,7 +196,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         if (sb != null && PaletteCore.validHex(sb)) base = sb;
         buildUi();
         applyBaseVisuals();
-        showPage(0);
+        showPage(P_DETECT);
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -121,30 +213,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         return rootView;
     }
 
-    // ================= UI construction =================
-    private GradientDrawable rr(int color, float radiusDp) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(dp(radiusDp));
-        return g;
-    }
-
-    private TextView pill(String t, boolean on, View.OnClickListener l) {
-        TextView v = new TextView(this);
-        v.setText(t);
-        v.setTextSize(14);
-        v.setGravity(Gravity.CENTER);
-        v.setPadding(dpi(14), dpi(10), dpi(14), dpi(10));
-        v.setMinHeight(dpi(44));
-        stylePill(v, on);
-        v.setOnClickListener(l);
-        return v;
-    }
-
-    private void stylePill(TextView v, boolean on) {
-        v.setBackground(rr(on ? accent : SURF2, 22));
-        v.setTextColor(on ? onAccent : TXT);
-    }
+    // ================= small builders =================
 
     private LinearLayout.LayoutParams lp(int w, int h, float weight, int l, int t, int r, int b) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h, weight);
@@ -153,10 +222,53 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
     }
 
     private TextView label(String t, int color, float sp) {
-        TextView v = new TextView(this);
-        v.setText(t); v.setTextColor(color); v.setTextSize(sp);
+        return Zen.text(this, t, sp, color, Zen.SANS);
+    }
+
+    /** Section heading: kanji + spaced caps on the left, hairline running out to the right. */
+    private View heading(String kanji, String english) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView k = Zen.text(this, kanji, 13, SHU, Zen.SERIF_BOLD);
+        row.addView(k);
+        TextView e = Zen.kicker(this, english, DIM);
+        e.setPadding(dpi(8), 0, dpi(10), 0);
+        row.addView(e);
+        View rule = new View(this);
+        rule.setBackgroundColor(LINE);
+        row.addView(rule, new LinearLayout.LayoutParams(0, Math.max(1, dpi(1) / 2 + 1), 1));
+        return row;
+    }
+
+    private TextView title(String t) { return Zen.text(this, t, 24, TXT, Zen.SERIF); }
+
+    private EditText hexInput(float sp) {
+        EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setTextColor(TXT);
+        e.setTextSize(sp);
+        e.setTypeface(Typeface.MONOSPACE);
+        e.setHintTextColor(DIM);
+        e.setBackground(Zen.box(this, SURF, 3, LINE, 1));
+        e.setPadding(dpi(12), dpi(6), dpi(12), dpi(6));
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        return e;
+    }
+
+    private SeekBar seek(int max, int[] track) {
+        SeekBar s = new SeekBar(this);
+        s.setMax(max);
+        Zen.styleSeek(this, s, track);
+        return s;
+    }
+
+    private TextView btn(String t, boolean primary, View.OnClickListener l) {
+        TextView v = Zen.button(this, t, primary);
+        v.setOnClickListener(l);
         return v;
     }
+
+    // ================= UI construction =================
 
     private void buildUi() {
         LinearLayout root = new LinearLayout(this);
@@ -165,42 +277,153 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         content = new FrameLayout(this);
         root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
 
+        View rule = new View(this);
+        rule.setBackgroundColor(LINE);
+        root.addView(rule, new LinearLayout.LayoutParams(-1, Math.max(1, dpi(1) / 2 + 1)));
+
+        // bottom navigation: kanji over the English name, a vermilion mark on the active one
         LinearLayout bar = new LinearLayout(this);
         bar.setBackgroundColor(SURF);
-        String[] names = {"Discover", "Editor", "Saved"};
-        for (int i = 0; i < 3; i++) {
+        String[] kanji = {"\u691C\u51FA", "\u63A2\u3059", "\u7DE8\u96C6", "\u4FDD\u5B58"};
+        String[] names = {"DETECT", "DISCOVER", "EDITOR", "SAVED"};
+        for (int i = 0; i < 4; i++) {
             final int idx = i;
-            TextView t = new TextView(this);
-            t.setText(names[i]); t.setGravity(Gravity.CENTER); t.setTextSize(14);
-            t.setMinHeight(dpi(52));
+            LinearLayout t = new LinearLayout(this);
+            t.setOrientation(LinearLayout.VERTICAL);
+            t.setGravity(Gravity.CENTER_HORIZONTAL);
+            View mark = new View(this);
+            t.addView(mark, new LinearLayout.LayoutParams(dpi(22), dpi(2)));
+            TextView k = Zen.text(this, kanji[i], 15, DIM, Zen.SERIF_BOLD);
+            k.setPadding(0, dpi(7), 0, dpi(3));
+            t.addView(k);
+            TextView n = Zen.kicker(this, names[i], DIM);
+            n.setTextSize(8);
+            n.setPadding(0, 0, 0, dpi(8));
+            t.addView(n);
             t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showPage(idx); } });
-            tabs[i] = t;
+            tabs[i] = t; tabMark[i] = mark; tabKanji[i] = k; tabName[i] = n;
             bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
         }
         root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
-        pages[0] = buildDiscover();
-        pages[1] = buildEditor();
-        pages[2] = buildSaved();
+
+        pages[P_DETECT] = buildDetect();
+        pages[P_DISCOVER] = buildDiscover();
+        pages[P_EDITOR] = buildEditor();
+        pages[P_SAVED] = buildSaved();
         for (View p : pages) content.addView(p, new FrameLayout.LayoutParams(-1, -1));
         rootView = root;
     }
 
+    // ---------------- Detect ----------------
+    private View buildDetect() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(BG);
+
+        ScrollView sv = new ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(dpi(16), dpi(12), dpi(16), dpi(14));
+        sv.addView(c);
+
+        c.addView(title("Detect"));
+        scanStatus = label("Reading your editor\u2026", DIM, 12);
+        c.addView(scanStatus, lp(-2, -2, 0, 0, 3, 0, 10));
+
+        LinearLayout acts = new LinearLayout(this);
+        acts.addView(btn("\u30B9\u30AD\u30E3\u30F3  Scan editor", true, new View.OnClickListener() {
+            public void onClick(View v) { if (scanner != null) scanner.run(); }
+        }), lp(0, -2, 1, 0, 0, 8, 0));
+        acts.addView(btn("Photo", false, new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("image/*");
+                PickerActivity.launch(host, i, REQ_PHOTO, PaletteLabPanel.this);
+            }
+        }), lp(dpi(84), -2, 0, 0, 0, 8, 0));
+        acts.addView(btn("Area", false, new View.OnClickListener() {
+            public void onClick(View v) { if (areaRequester != null) areaRequester.run(); }
+        }), lp(dpi(72), -2, 0, 0, 0, 0, 0));
+        c.addView(acts);
+
+        FrameLayout mapBox = new FrameLayout(this);
+        mapBox.setBackground(Zen.box(this, SURF, 3, LINE, 1));
+        mapBox.setPadding(dpi(1), dpi(1), dpi(1), dpi(1));
+        map = new ShapeMapView(this);
+        map.setListener(new ShapeMapView.Listener() {
+            public void onPick(int x, int y, int region) { pickAt(x, y, region); }
+        });
+        mapBox.addView(map, new FrameLayout.LayoutParams(-1, -2));
+        mapEmpty = label("Nothing scanned yet.\nTap Scan editor, or choose a Photo.", DIM, 13);
+        mapEmpty.setGravity(Gravity.CENTER);
+        mapEmpty.setLineSpacing(0, 1.3f);
+        mapBox.addView(mapEmpty, new FrameLayout.LayoutParams(-1, dpi(120)));
+        c.addView(mapBox, lp(-1, -2, 0, 0, 12, 0, 0));
+        c.addView(label("Tap the picture to pick any pixel. Numbered boxes are the shapes found. Area redraws the canvas box.", DIM, 11), lp(-2, -2, 0, 2, 6, 0, 0));
+
+        c.addView(heading("\u5F62", "SHAPES"), lp(-1, -2, 0, 0, 18, 0, 10));
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        shapeRow = new LinearLayout(this);
+        hs.addView(shapeRow);
+        c.addView(hs);
+        shapesHint = label("", DIM, 12);
+        c.addView(shapesHint, lp(-2, -2, 0, 0, 6, 0, 0));
+
+        c.addView(heading("\u8272", "COLOUR SHARE"), lp(-1, -2, 0, 0, 18, 0, 10));
+        shareBar = new StripView(this);
+        shareBar.setOnTouchListener(new View.OnTouchListener() {
+            public boolean onTouch(View v, MotionEvent e) {
+                if (e.getAction() == MotionEvent.ACTION_UP) pickSwatchAt(e.getX() / Math.max(1f, v.getWidth()));
+                return true;
+            }
+        });
+        c.addView(shareBar, lp(-1, dpi(26), 0, 0, 0, 0, 0));
+        useAsPalette = btn("Use these colours as a palette", false, new View.OnClickListener() {
+            public void onClick(View v) { useSwatchesAsPalette(); }
+        });
+        c.addView(useAsPalette, lp(-1, -2, 0, 0, 10, 0, 0));
+
+        page.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        // sticky bar: the colour you have picked and the way on to palettes
+        View rule = new View(this);
+        rule.setBackgroundColor(LINE);
+        page.addView(rule, new LinearLayout.LayoutParams(-1, Math.max(1, dpi(1) / 2 + 1)));
+        LinearLayout foot = new LinearLayout(this);
+        foot.setGravity(Gravity.CENTER_VERTICAL);
+        foot.setBackgroundColor(SURF);
+        foot.setPadding(dpi(16), dpi(8), dpi(16), dpi(8));
+        pickSwatch = new View(this);
+        foot.addView(pickSwatch, lp(dpi(34), dpi(34), 0, 0, 0, 10, 0));
+        LinearLayout ft = new LinearLayout(this);
+        ft.setOrientation(LinearLayout.VERTICAL);
+        ft.addView(Zen.kicker(this, "BASE COLOUR", DIM));
+        pickHex = Zen.text(this, "", 15, TXT, Typeface.MONOSPACE);
+        pickHex.setPadding(0, dpi(2), 0, 0);
+        ft.addView(pickHex);
+        foot.addView(ft, new LinearLayout.LayoutParams(0, -2, 1));
+        foot.addView(btn("Find palettes  \u25B8", true, new View.OnClickListener() {
+            public void onClick(View v) { showPage(P_DISCOVER); }
+        }));
+        page.addView(foot, new LinearLayout.LayoutParams(-1, -2));
+        return page;
+    }
+
+    // ---------------- Discover ----------------
     private View buildDiscover() {
         LinearLayout h = new LinearLayout(this);
         h.setOrientation(LinearLayout.VERTICAL);
-        h.setPadding(dpi(16), dpi(16), dpi(16), dpi(4));
-        h.addView(label("Palette Lab", TXT, 26));
-        h.addView(label("Pick one color. Get palettes that contain it.", DIM, 14), lp(-2, -2, 0, 0, 2, 0, 12));
+        h.setPadding(dpi(16), dpi(12), dpi(16), dpi(4));
+        h.addView(title("Discover"));
+        h.addView(label("Every palette below contains your exact colour.", DIM, 12), lp(-2, -2, 0, 0, 3, 0, 12));
 
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         baseSwatch = new View(this);
-        row.addView(baseSwatch, lp(dpi(48), dpi(48), 0, 0, 0, 10, 0));
-        hexField = new EditText(this);
-        hexField.setSingleLine(true); hexField.setTextColor(TXT); hexField.setTextSize(18);
-        hexField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        hexField.setBackground(rr(SURF2, 10));
-        hexField.setPadding(dpi(12), dpi(8), dpi(12), dpi(8));
+        row.addView(baseSwatch, lp(dpi(44), dpi(44), 0, 0, 0, 10, 0));
+        hexField = hexInput(17);
         hexField.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) {}
@@ -214,18 +437,11 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
                 }
             }
         });
-        row.addView(hexField, new LinearLayout.LayoutParams(0, dpi(48), 1));
-        row.addView(pill("Photo", false, new View.OnClickListener() {
-            public void onClick(View v) {
-                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("image/*");
-                PickerActivity.launch(host, i, REQ_PHOTO, PaletteLabPanel.this);
-            }
-        }), lp(-2, dpi(48), 0, 8, 0, 0, 0));
+        row.addView(hexField, new LinearLayout.LayoutParams(0, dpi(44), 1));
         h.addView(row);
 
-        h.addView(label("Quick pick", DIM, 12), lp(-2, -2, 0, 0, 12, 0, 0));
-        final SeekBar hue = seek(360), sat = seek(100), val = seek(100);
+        final SeekBar hue = seek(360, new int[]{0xFFFF3B30, 0xFFFFCC00, 0xFF34C759, 0xFF00C7BE, 0xFF007AFF, 0xFFAF52DE, 0xFFFF2D55});
+        final SeekBar sat = seek(100, null), val = seek(100, null);
         SeekBar.OnSeekBarChangeListener ql = new SeekBar.OnSeekBarChangeListener() {
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) {}
@@ -237,34 +453,26 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         };
         hue.setOnSeekBarChangeListener(ql); sat.setOnSeekBarChangeListener(ql); val.setOnSeekBarChangeListener(ql);
         sat.setProgress(75); val.setProgress(90);
-        h.addView(hue); h.addView(sat); h.addView(val);
-
-        photo = new ImageView(this);
-        photo.setAdjustViewBounds(true); photo.setMaxHeight(dpi(260)); photo.setVisibility(View.GONE);
-        photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        photo.setOnTouchListener(new View.OnTouchListener() {
-            public boolean onTouch(View v, MotionEvent e) {
-                if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE) samplePhoto(e.getX(), e.getY());
-                return true;
-            }
-        });
-        h.addView(photo, lp(-1, -2, 0, 0, 10, 0, 0));
+        h.addView(sliderRow("HUE", hue), lp(-1, -2, 0, 0, 10, 0, 0));
+        h.addView(sliderRow("SAT", sat), lp(-1, -2, 0, 0, 0, 0, 0));
+        h.addView(sliderRow("VAL", val), lp(-1, -2, 0, 0, 0, 0, 0));
 
         HorizontalScrollView ms = new HorizontalScrollView(this);
         ms.setHorizontalScrollBarEnabled(false);
         moodRow = new LinearLayout(this);
         ms.addView(moodRow);
-        h.addView(ms, lp(-1, -2, 0, 0, 12, 0, 0));
+        h.addView(ms, lp(-1, -2, 0, 0, 14, 0, 0));
         sizeRow = new LinearLayout(this);
         h.addView(sizeRow, lp(-1, -2, 0, 0, 6, 0, 0));
-        countText = label("", DIM, 12);
-        h.addView(countText, lp(-2, -2, 0, 0, 10, 0, 6));
+        countText = label("", DIM, 11);
+        h.addView(countText, lp(-2, -2, 0, 0, 12, 0, 8));
 
         discoverList = new ListView(this);
         discoverList.setDivider(null);
         discoverList.setBackgroundColor(BG);
+        discoverList.setVerticalScrollBarEnabled(false);
         discoverList.addHeaderView(h, null, false);
-        moreBtn = pill("Show more", false, new View.OnClickListener() { public void onClick(View v) { shown += 60; refreshDiscover(); } });
+        moreBtn = btn("Show more", false, new View.OnClickListener() { public void onClick(View v) { shown += 60; refreshDiscover(); } });
         FrameLayout foot = new FrameLayout(this);
         foot.setPadding(dpi(16), dpi(8), dpi(16), dpi(16));
         foot.addView(moreBtn);
@@ -281,38 +489,41 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         return discoverList;
     }
 
-    private SeekBar seek(int max) {
-        SeekBar s = new SeekBar(this);
-        s.setMax(max);
-        return s;
+    private View sliderRow(String name, SeekBar s) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        TextView k = Zen.kicker(this, name, DIM);
+        k.setTextSize(9);
+        r.addView(k, new LinearLayout.LayoutParams(dpi(30), -2));
+        r.addView(s, new LinearLayout.LayoutParams(0, dpi(30), 1));
+        return r;
     }
 
+    // ---------------- Editor ----------------
     private View buildEditor() {
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(BG);
+        sv.setVerticalScrollBarEnabled(false);
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(dpi(16), dpi(16), dpi(16), dpi(24));
+        c.setPadding(dpi(16), dpi(12), dpi(16), dpi(24));
         sv.addView(c);
-        c.addView(label("Editor", TXT, 24));
+        c.addView(title("Editor"));
         swatchRow = new LinearLayout(this);
-        c.addView(swatchRow, lp(-1, dpi(84), 0, 0, 10, 0, 8));
+        c.addView(swatchRow, lp(-1, dpi(76), 0, 0, 12, 0, 10));
 
         LinearLayout acts = new LinearLayout(this);
-        acts.addView(pill("\u25C0", false, new View.OnClickListener() {
+        acts.addView(btn("\u25C0", false, new View.OnClickListener() {
             public void onClick(View v) { if (sel > 0) { String t = cur.get(sel - 1); cur.set(sel - 1, cur.get(sel)); cur.set(sel, t); sel--; drawEditor(); } }
-        }), lp(dpi(56), -2, 0, 0, 0, 8, 0));
-        acts.addView(pill("\u25B6", false, new View.OnClickListener() {
+        }), lp(dpi(52), -2, 0, 0, 0, 8, 0));
+        acts.addView(btn("\u25B6", false, new View.OnClickListener() {
             public void onClick(View v) { if (sel < cur.size() - 1) { String t = cur.get(sel + 1); cur.set(sel + 1, cur.get(sel)); cur.set(sel, t); sel++; drawEditor(); } }
-        }), lp(dpi(56), -2, 0, 0, 0, 8, 0));
-        starBtn = pill("\u2606 Save", false, new View.OnClickListener() { public void onClick(View v) { toggleSaved(); } });
-        acts.addView(starBtn, lp(-2, -2, 0, 8, 0, 0, 0));
+        }), lp(dpi(52), -2, 0, 0, 0, 8, 0));
+        starBtn = btn("\u2606 Save", false, new View.OnClickListener() { public void onClick(View v) { toggleSaved(); } });
+        acts.addView(starBtn, lp(0, -2, 1, 0, 0, 0, 0));
         c.addView(acts);
 
-        editHex = new EditText(this);
-        editHex.setSingleLine(true); editHex.setTextColor(TXT); editHex.setTextSize(16);
-        editHex.setBackground(rr(SURF2, 10)); editHex.setPadding(dpi(12), dpi(8), dpi(12), dpi(8));
-        editHex.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        editHex = hexInput(16);
         editHex.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int d) {}
             public void onTextChanged(CharSequence s, int a, int b, int d) {}
@@ -322,13 +533,11 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
                 if (PaletteCore.validHex(v)) { cur.set(sel, v.toLowerCase()); drawEditorLight(); }
             }
         });
-        c.addView(editHex, lp(-1, dpi(48), 0, 0, 10, 0, 0));
-        c.addView(label("Lightness", DIM, 12), lp(-2, -2, 0, 0, 10, 0, 0));
-        sbL = seek(1000); c.addView(sbL);
-        c.addView(label("Saturation", DIM, 12));
-        sbC = seek(1000); c.addView(sbC);
-        c.addView(label("Hue", DIM, 12));
-        sbH = seek(1000); c.addView(sbH);
+        c.addView(editHex, lp(-1, dpi(44), 0, 0, 12, 0, 4));
+        sbL = seek(1000, null); sbC = seek(1000, null); sbH = seek(1000, null);
+        c.addView(sliderRow("LIGHT", sbL));
+        c.addView(sliderRow("CHROMA", sbC));
+        c.addView(sliderRow("HUE", sbH));
         SeekBar.OnSeekBarChangeListener l = new SeekBar.OnSeekBarChangeListener() {
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) {}
@@ -341,51 +550,53 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         };
         sbL.setOnSeekBarChangeListener(l); sbC.setOnSeekBarChangeListener(l); sbH.setOnSeekBarChangeListener(l);
 
-        c.addView(label("Preview", DIM, 12), lp(-2, -2, 0, 0, 16, 0, 4));
+        c.addView(heading("\u898B\u672C", "PREVIEW"), lp(-1, -2, 0, 0, 18, 0, 10));
         preview = new PreviewView(this);
-        c.addView(preview, lp(-1, dpi(190), 0, 0, 0, 0, 0));
+        c.addView(preview, lp(-1, dpi(170), 0, 0, 0, 0, 0));
         LinearLayout pr = new LinearLayout(this);
         pr.setGravity(Gravity.CENTER_VERTICAL);
-        pr.addView(pill("\u25C0", false, new View.OnClickListener() { public void onClick(View v) { pv = (pv + PreviewView.COUNT - 1) % PreviewView.COUNT; drawEditorLight(); } }), lp(dpi(56), -2, 0, 0, 0, 8, 0));
-        pvName = label("", DIM, 13); pvName.setGravity(Gravity.CENTER);
+        pr.addView(btn("\u25C0", false, new View.OnClickListener() { public void onClick(View v) { pv = (pv + PreviewView.COUNT - 1) % PreviewView.COUNT; drawEditorLight(); } }), lp(dpi(52), -2, 0, 0, 0, 8, 0));
+        pvName = label("", DIM, 12); pvName.setGravity(Gravity.CENTER);
         pr.addView(pvName, new LinearLayout.LayoutParams(0, -2, 1));
-        pr.addView(pill("\u25B6", false, new View.OnClickListener() { public void onClick(View v) { pv = (pv + 1) % PreviewView.COUNT; drawEditorLight(); } }), lp(dpi(56), -2, 0, 8, 0, 0, 0));
-        c.addView(pr, lp(-1, -2, 0, 0, 6, 0, 0));
+        pr.addView(btn("\u25B6", false, new View.OnClickListener() { public void onClick(View v) { pv = (pv + 1) % PreviewView.COUNT; drawEditorLight(); } }), lp(dpi(52), -2, 0, 8, 0, 0, 0));
+        c.addView(pr, lp(-1, -2, 0, 0, 8, 0, 0));
 
-        c.addView(label("Export", DIM, 12), lp(-2, -2, 0, 0, 16, 0, 4));
+        c.addView(heading("\u66F8\u51FA", "EXPORT"), lp(-1, -2, 0, 0, 18, 0, 10));
         LinearLayout e1 = new LinearLayout(this), e2 = new LinearLayout(this);
-        e1.addView(pill("HEX", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportHex(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
-        e1.addView(pill("CSS", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportCss(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
-        e1.addView(pill("After Effects", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportAeScript(cur)); } }), lp(0, -2, 1.6f, 0, 0, 0, 0));
-        e2.addView(pill("Save .ase", false, new View.OnClickListener() { public void onClick(View v) { saveFile("application/octet-stream", "palette.ase", PaletteCore.exportAse(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
-        e2.addView(pill("Save PNG", false, new View.OnClickListener() { public void onClick(View v) { saveFile("image/png", "palette.png", pngBytes()); } }), lp(0, -2, 1, 0, 0, 0, 0));
+        e1.addView(btn("HEX", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportHex(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
+        e1.addView(btn("CSS", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportCss(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
+        e1.addView(btn("After Effects", false, new View.OnClickListener() { public void onClick(View v) { copy(PaletteCore.exportAeScript(cur)); } }), lp(0, -2, 1.5f, 0, 0, 0, 0));
+        e2.addView(btn("Save .ase", false, new View.OnClickListener() { public void onClick(View v) { saveFile("application/octet-stream", "palette.ase", PaletteCore.exportAse(cur)); } }), lp(0, -2, 1, 0, 0, 6, 0));
+        e2.addView(btn("Save PNG", false, new View.OnClickListener() { public void onClick(View v) { saveFile("image/png", "palette.png", pngBytes()); } }), lp(0, -2, 1, 0, 0, 0, 0));
         c.addView(e1, lp(-1, -2, 0, 0, 0, 0, 6));
         c.addView(e2);
         return sv;
     }
 
+    // ---------------- Saved ----------------
     private View buildSaved() {
         LinearLayout h = new LinearLayout(this);
         h.setOrientation(LinearLayout.VERTICAL);
-        h.setPadding(dpi(16), dpi(16), dpi(16), dpi(8));
-        h.addView(label("Saved", TXT, 24));
-        h.addView(label("Tap to open. Long-press to delete. Up to " + MAX_SAVED + ".", DIM, 13), lp(-2, -2, 0, 0, 2, 0, 10));
+        h.setPadding(dpi(16), dpi(12), dpi(16), dpi(8));
+        h.addView(title("Saved"));
+        h.addView(label("Tap to open. Long-press to delete. Up to " + MAX_SAVED + ".", DIM, 12), lp(-2, -2, 0, 0, 3, 0, 12));
         LinearLayout r = new LinearLayout(this);
-        r.addView(pill("Export JSON", false, new View.OnClickListener() {
+        r.addView(btn("Export JSON", false, new View.OnClickListener() {
             public void onClick(View v) { saveFile("application/json", "saved-palettes.json", savedJson().getBytes(UTF8)); }
         }), lp(0, -2, 1, 0, 0, 6, 0));
-        r.addView(pill("Import JSON", false, new View.OnClickListener() {
+        r.addView(btn("Import JSON", false, new View.OnClickListener() {
             public void onClick(View v) {
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("*/*");
                 PickerActivity.launch(host, i, REQ_IMPORT, PaletteLabPanel.this);
             }
         }), lp(0, -2, 1, 0, 0, 6, 0));
-        r.addView(pill("About", false, new View.OnClickListener() { public void onClick(View v) { showAbout(); } }), lp(0, -2, 1, 0, 0, 0, 0));
+        r.addView(btn("About", false, new View.OnClickListener() { public void onClick(View v) { showAbout(); } }), lp(0, -2, 1, 0, 0, 0, 0));
         h.addView(r);
         savedList = new ListView(this);
         savedList.setDivider(null);
         savedList.setBackgroundColor(BG);
+        savedList.setVerticalScrollBarEnabled(false);
         savedList.addHeaderView(h, null, false);
         savedAdapter = new RowAdapter();
         savedList.setAdapter(savedAdapter);
@@ -413,37 +624,43 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
     // ================= pages / state =================
     private void showPage(int i) {
         page = i;
-        for (int k = 0; k < 3; k++) {
-            pages[k].setVisibility(k == i ? View.VISIBLE : View.GONE);
-            tabs[k].setTextColor(k == i ? accent : DIM);
-            tabs[k].setTypeface(null, k == i ? Typeface.BOLD : Typeface.NORMAL);
+        for (int k = 0; k < 4; k++) {
+            boolean on = k == i;
+            pages[k].setVisibility(on ? View.VISIBLE : View.GONE);
+            tabKanji[k].setTextColor(on ? TXT : DIM);
+            tabName[k].setTextColor(on ? TXT : DIM);
+            tabMark[k].setBackgroundColor(on ? SHU : 0);
         }
-        if (i == 1) drawEditor();
-        if (i == 2) refreshSaved();
+        if (i == P_EDITOR) drawEditor();
+        if (i == P_SAVED) refreshSaved();
     }
-
-    /** Returns true if it consumed Back (went from a sub-tab to Discover). */
-    public boolean handleBack() { if (page != 0) { showPage(0); return true; } return false; }
 
     private void openInEditor(List<String> cols) {
         cur = new ArrayList<String>(cols);
         sel = 0;
-        showPage(1);
+        showPage(P_EDITOR);
+    }
+
+    private void swatchBg(View v, int color) {
+        if (v != null) v.setBackground(Zen.box(this, color, 3, LINE, 1));
     }
 
     private void applyBaseVisuals() {
-        try { accent = Color.parseColor(base); } catch (Exception e) { accent = 0xFFE53935; }
-        onAccent = PaletteCore.inkIsBlack(base) ? Color.BLACK : Color.WHITE;
-        if (baseSwatch != null) baseSwatch.setBackground(rr(accent, 12));
-        setting = true; hexField.setText(base.toUpperCase()); setting = false;
-        for (int k = 0; k < 3; k++) if (tabs[k] != null) tabs[k].setTextColor(k == page ? accent : DIM);
+        int c;
+        try { c = Color.parseColor(base); } catch (Exception e) { c = 0xFFE53935; }
+        swatchBg(baseSwatch, c);
+        swatchBg(pickSwatch, c);
+        if (pickHex != null) pickHex.setText(base.toUpperCase());
+        if (hexField != null && !hexField.hasFocus()) { setting = true; hexField.setText(base.toUpperCase()); setting = false; }
         drawChips();
     }
 
-    /** fromSlider: keep typing/sliding responsive; palette generation is debounced and runs off the UI thread. */
+    /** Typing and sliding stay responsive: palette generation is debounced and runs off the UI thread. */
     private void setBase(String h, boolean fromSlider) {
         if (!PaletteCore.validHex(h)) return;
-        base = h.toLowerCase();
+        String nb = h.toLowerCase();
+        if (nb.equals(base) && !all.isEmpty()) return;
+        base = nb;
         prefs.edit().putString("base", base).apply();
         applyBaseVisuals();
         requestGen(true, 120);
@@ -458,14 +675,12 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
                 if (seq != genSeq) return;
                 List<PaletteCore.Palette> hit = cache.get(b);
                 if (hit != null) { applyGen(hit, resetCurrent); return; }
-                busy = true;
                 new Thread(new Runnable() {
                     public void run() {
                         final List<PaletteCore.Palette> res = PaletteCore.gen(b);
                         ui.post(new Runnable() {
                             public void run() {
                                 cache.put(b, res);
-                                busy = false;
                                 if (seq == genSeq) applyGen(res, resetCurrent);
                             }
                         });
@@ -480,7 +695,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         shown = 40;
         if (resetCurrent && !res.isEmpty()) { cur = new ArrayList<String>(Arrays.asList(res.get(0).cols)); sel = 0; }
         refreshDiscover();
-        if (page == 1) drawEditor();
+        if (page == P_EDITOR) drawEditor();
     }
 
     private List<PaletteCore.Palette> filtered() {
@@ -494,7 +709,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
 
     private void refreshDiscover() {
         List<PaletteCore.Palette> f = filtered();
-        countText.setText(f.size() + " palettes, closest to your color first (every one includes your exact color)");
+        countText.setText(f.size() + " palettes, closest to your colour first");
         List<Row> rows = new ArrayList<Row>();
         for (int i = 0; i < Math.min(shown, f.size()); i++) rows.add(new Row(f.get(i).name, f.get(i).cols));
         discoverAdapter.rows = rows;
@@ -506,18 +721,123 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         if (moodRow == null) return;
         moodRow.removeAllViews(); sizeRow.removeAllViews();
         for (final String m : PaletteCore.MOODS) {
-            moodRow.addView(pill(m, m.equals(mood), new View.OnClickListener() {
+            moodRow.addView(Zen.tag(this, m, m.equals(mood)), lp(-2, -2, 0, 0, 0, 6, 0));
+            final View added = moodRow.getChildAt(moodRow.getChildCount() - 1);
+            added.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { mood = m; shown = 40; drawChips(); refreshDiscover(); }
-            }), lp(-2, -2, 0, 0, 0, 6, 0));
+            });
         }
         int[] sizes = {0, 4, 5, 6};
         for (final int s : sizes) {
-            sizeRow.addView(pill(s == 0 ? "Any size" : s + " colors", s == size, new View.OnClickListener() {
+            TextView t = Zen.tag(this, s == 0 ? "Any size" : s + " colours", s == size);
+            t.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { size = s; shown = 40; drawChips(); refreshDiscover(); }
-            }), lp(-2, -2, 0, 0, 0, 6, 0));
+            });
+            sizeRow.addView(t, lp(-2, -2, 0, 0, 0, 6, 0));
         }
     }
 
+    // ================= scan results =================
+    private static String hex6(int rgb) { return String.format("#%06x", rgb & 0xFFFFFF); }
+
+    private void applyScan(Bitmap b, Detector.Result r, String label) {
+        scanBmp = b;
+        scanRes = r;
+        selRegion = -1;
+        map.setCropMode(false, null);
+        map.setScan(b, r);
+        mapEmpty.setVisibility(View.GONE);
+        scanStatus.setText(label + "  \u00b7  " + r.regions.size() + (r.regions.size() == 1 ? " shape" : " shapes") + " found");
+
+        shapeRow.removeAllViews();
+        for (int i = 0; i < r.regions.size(); i++) shapeRow.addView(shapeCard(i, r.regions.get(i)));
+        shapesHint.setText(r.regions.isEmpty() ? "No clear shapes. This looks like one flat colour or a very busy picture." : "Tap a shape to use its colour.");
+
+        String[] cols = new String[r.swatches.size()];
+        float[] w = new float[cols.length];
+        for (int i = 0; i < cols.length; i++) { cols[i] = hex6(r.swatches.get(i).color); w[i] = r.swatches.get(i).share; }
+        shareBar.setColors(cols, w);
+        useAsPalette.setVisibility(cols.length >= 2 ? View.VISIBLE : View.GONE);
+        showPage(P_DETECT);
+    }
+
+    private View shapeCard(final int idx, Detector.Region r) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setTag(idx);
+        boolean on = idx == selRegion;
+        card.setBackground(Zen.box(this, SURF, 3, on ? SHU : LINE, on ? 2 : 1));
+        card.setPadding(dpi(5), dpi(5), dpi(5), dpi(6));
+        View sw = new View(this);
+        sw.setBackground(Zen.box(this, 0xFF000000 | r.color, 2, 0, 0));
+        card.addView(sw, new LinearLayout.LayoutParams(dpi(68), dpi(38)));
+        TextView t1 = Zen.text(this, String.format("%02d  %s", r.id, r.flat ? "solid" : "mixed"), 10, TXT, Zen.MEDIUM);
+        t1.setPadding(0, dpi(5), 0, 0);
+        card.addView(t1);
+        TextView t2 = Zen.text(this, hex6(r.color).toUpperCase() + "  " + Math.max(1, Math.round(r.area * 100)) + "%", 9, DIM, Typeface.MONOSPACE);
+        t2.setPadding(0, dpi(2), 0, 0);
+        card.addView(t2);
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { selectRegion(idx); } });
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+        p.rightMargin = dpi(8);
+        card.setLayoutParams(p);
+        return card;
+    }
+
+    private void markCards() {
+        for (int i = 0; i < shapeRow.getChildCount(); i++) {
+            View c = shapeRow.getChildAt(i);
+            boolean on = i == selRegion;
+            c.setBackground(Zen.box(this, SURF, 3, on ? SHU : LINE, on ? 2 : 1));
+        }
+    }
+
+    private void selectRegion(int idx) {
+        if (scanRes == null || idx < 0 || idx >= scanRes.regions.size()) return;
+        selRegion = idx;
+        int color = scanRes.regions.get(idx).color;
+        map.setSelected(idx);
+        map.setPicked(-1, -1, color);
+        markCards();
+        setBase(hex6(color), false);
+    }
+
+    /** Tap on the picture: eyedropper (5x5 average, like the web version), and highlight the shape under it. */
+    private void pickAt(int x, int y, int region) {
+        if (scanBmp == null) return;
+        int x0 = Math.max(0, Math.min(scanBmp.getWidth() - 5, x - 2)), y0 = Math.max(0, Math.min(scanBmp.getHeight() - 5, y - 2));
+        int bw = Math.min(5, scanBmp.getWidth()), bh = Math.min(5, scanBmp.getHeight());
+        int[] px = new int[bw * bh];
+        scanBmp.getPixels(px, 0, bw, x0, y0, bw, bh);
+        int r = 0, g = 0, b = 0;
+        for (int c : px) { r += Color.red(c); g += Color.green(c); b += Color.blue(c); }
+        int n = px.length;
+        int color = (Math.round(r / (float) n) << 16) | (Math.round(g / (float) n) << 8) | Math.round(b / (float) n);
+        selRegion = region;
+        map.setSelected(region);
+        map.setPicked(x, y, color);
+        markCards();
+        setBase(hex6(color), false);
+    }
+
+    private void pickSwatchAt(float frac) {
+        if (scanRes == null || scanRes.swatches.isEmpty()) return;
+        float acc = 0, total = 0;
+        for (Detector.Swatch s : scanRes.swatches) total += s.share;
+        for (Detector.Swatch s : scanRes.swatches) {
+            acc += s.share / total;
+            if (frac <= acc) { map.setPicked(-1, -1, s.color); setBase(hex6(s.color), false); return; }
+        }
+    }
+
+    private void useSwatchesAsPalette() {
+        if (scanRes == null || scanRes.swatches.isEmpty()) return;
+        List<String> cols = new ArrayList<String>();
+        for (Detector.Swatch s : scanRes.swatches) { if (cols.size() < 6) cols.add(hex6(s.color)); }
+        openInEditor(cols);
+    }
+
+    // ================= editor page =================
     private void drawEditor() {
         if (sel >= cur.size()) sel = cur.size() - 1;
         swatchRow.removeAllViews();
@@ -527,16 +847,20 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
             String hex = cur.get(i);
             t.setText(String.valueOf(i + 1));
             t.setGravity(Gravity.CENTER);
-            t.setTextSize(16);
+            t.setTextSize(13);
+            t.setTypeface(Zen.SERIF);
             t.setTextColor(PaletteCore.inkIsBlack(hex) ? Color.BLACK : Color.WHITE);
-            GradientDrawable g = rr(Color.parseColor(hex), 10);
-            if (i == sel) g.setStroke(dpi(3), TXT);
-            t.setBackground(g);
+            t.setBackground(swatchDrawable(hex, i == sel));
             t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sel = idx; drawEditor(); } });
             swatchRow.addView(t, lp(0, -1, 1, 2, 0, 2, 0));
         }
         syncControls();
         drawEditorLight();
+    }
+
+    private GradientDrawable swatchDrawable(String hex, boolean on) {
+        GradientDrawable g = Zen.box(this, Color.parseColor(hex), 3, on ? TXT : LINE, on ? 2.5f : 1);
+        return g;
     }
 
     private void syncControls() {
@@ -554,9 +878,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         if (swatchRow == null) return;
         if (sel < swatchRow.getChildCount()) {
             TextView t = (TextView) swatchRow.getChildAt(sel);
-            GradientDrawable g = rr(Color.parseColor(cur.get(sel)), 10);
-            g.setStroke(dpi(3), TXT);
-            t.setBackground(g);
+            t.setBackground(swatchDrawable(cur.get(sel), true));
             t.setTextColor(PaletteCore.inkIsBlack(cur.get(sel)) ? Color.BLACK : Color.WHITE);
         }
         if (!editHex.hasFocus()) { setting = true; editHex.setText(cur.get(sel).toUpperCase()); setting = false; }
@@ -580,7 +902,7 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
 
     private void refreshSaved() {
         List<Row> rows = new ArrayList<Row>();
-        for (List<String> s : saved) rows.add(new Row(s.size() + " colors", s.toArray(new String[0])));
+        for (List<String> s : saved) rows.add(new Row(s.size() + " colours", s.toArray(new String[0])));
         savedAdapter.rows = rows;
         savedAdapter.notifyDataSetChanged();
     }
@@ -679,18 +1001,6 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         }
     }
 
-    private Bitmap photoBmp;
-
-    /** Used by the dock: shows a snapshot of the editor so a colour can be tapped out of it. */
-    public void useBitmap(Bitmap b) {
-        if (b == null) return;
-        photoBmp = b;
-        photo.setImageBitmap(b);
-        photo.setVisibility(View.VISIBLE);
-        showPage(0);
-        Toast.makeText(this, "Tap the editor snapshot to pick a color", Toast.LENGTH_SHORT).show();
-    }
-
     private void loadPhoto(Uri u) throws Exception {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
@@ -700,32 +1010,14 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
         while (o.outWidth / s > 1200 || o.outHeight / s > 1200) s *= 2;
         o = new BitmapFactory.Options(); o.inSampleSize = s;
         in = getContentResolver().openInputStream(u);
-        photoBmp = BitmapFactory.decodeStream(in, null, o); in.close();
-        if (photoBmp == null) throw new Exception("decode");
-        photo.setImageBitmap(photoBmp);
-        photo.setVisibility(View.VISIBLE);
-        Toast.makeText(this, "Tap the photo to pick a color", Toast.LENGTH_SHORT).show();
-    }
-
-    /** Averages a 5x5 block, like the web version's tap-to-sample. */
-    private void samplePhoto(float x, float y) {
-        if (photoBmp == null) return;
-        Matrix inv = new Matrix();
-        if (!photo.getImageMatrix().invert(inv)) return;
-        float[] pt = {x - photo.getPaddingLeft(), y - photo.getPaddingTop()};
-        inv.mapPoints(pt);
-        int px = Math.round(pt[0]), py = Math.round(pt[1]);
-        if (px < 0 || py < 0 || px >= photoBmp.getWidth() || py >= photoBmp.getHeight()) return;
-        int x0 = Math.max(0, Math.min(photoBmp.getWidth() - 5, px - 2)), y0 = Math.max(0, Math.min(photoBmp.getHeight() - 5, py - 2));
-        int[] px25 = new int[25];
-        photoBmp.getPixels(px25, 0, 5, x0, y0, 5, 5);
-        int r = 0, g = 0, b = 0;
-        for (int c : px25) { r += Color.red(c); g += Color.green(c); b += Color.blue(c); }
-        setBase(PaletteCore.r2h(new int[]{Math.round(r / 25f), Math.round(g / 25f), Math.round(b / 25f)}), false);
+        Bitmap bmp = BitmapFactory.decodeStream(in, null, o); in.close();
+        if (bmp == null) throw new Exception("decode");
+        showPage(P_DETECT);
+        useScan(bmp, "Photo");
     }
 
     private void showAbout() {
-        String t = "Palette Lab generates palettes from one color using OKLCH color math.\n\n"
+        String t = "Palette Lab detects the shapes and colours in your editor preview, then builds palettes from one colour using OKLCH colour math.\n\n"
             + "Published palettes included:\n"
             + "\u2022 Wada Sanzo colour combinations, via mattdesl/dictionary-of-colour-combinations (MIT)\n"
             + "\u2022 MetBrewer (CC0)\n"
@@ -752,12 +1044,11 @@ public class PaletteLabPanel extends ContextThemeWrapper implements PickerActivi
             if (v == null) {
                 box = new LinearLayout(PaletteLabPanel.this);
                 box.setOrientation(LinearLayout.VERTICAL);
-                box.setPadding(dpi(16), dpi(5), dpi(16), dpi(5));
+                box.setPadding(dpi(16), dpi(6), dpi(16), dpi(6));
                 sv = new StripView(PaletteLabPanel.this);
-                box.addView(sv, new LinearLayout.LayoutParams(-1, dpi(54)));
-                tv = new TextView(PaletteLabPanel.this);
-                tv.setTextColor(DIM); tv.setTextSize(11);
-                box.addView(tv, lp(-2, -2, 0, 4, 2, 0, 0));
+                box.addView(sv, new LinearLayout.LayoutParams(-1, dpi(46)));
+                tv = Zen.text(PaletteLabPanel.this, "", 10, DIM, Zen.SANS);
+                box.addView(tv, lp(-2, -2, 0, 1, 4, 0, 0));
                 box.setTag(new Object[]{sv, tv});
             } else {
                 box = (LinearLayout) v;

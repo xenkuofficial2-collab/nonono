@@ -15,5 +15,5 @@
 
 
 # virtual methods
-.method public abstract done(Landroid/graphics/Bitmap;)V
+.method public abstract done(Landroid/graphics/Bitmap;Ljava/lang/String;Z)V
 .end method

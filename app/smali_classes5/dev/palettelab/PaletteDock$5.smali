@@ -3,7 +3,7 @@
 .source "PaletteDock.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$dlg:Landroid/app/Dialog;
+.field final synthetic val$doScan:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;)V
+.method constructor <init>(Ljava/lang/Runnable;)V
     .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -31,8 +31,8 @@
     .end annotation
 
     .prologue
-    .line 94
-    iput-object p1, p0, Ldev/palettelab/PaletteDock$5;->val$dlg:Landroid/app/Dialog;
+    .line 119
+    iput-object p1, p0, Ldev/palettelab/PaletteDock$5;->val$doScan:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,25 +41,14 @@
 
 
 # virtual methods
-.method public onDismiss(Landroid/content/DialogInterface;)V
-    .registers 4
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
     .prologue
-    .line 95
-    # getter for: Ldev/palettelab/PaletteDock;->current:Landroid/app/Dialog;
-    invoke-static {}, Ldev/palettelab/PaletteDock;->access$100()Landroid/app/Dialog;
+    .line 120
+    iget-object v0, p0, Ldev/palettelab/PaletteDock$5;->val$doScan:Ljava/lang/Runnable;
 
-    move-result-object v0
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    iget-object v1, p0, Ldev/palettelab/PaletteDock$5;->val$dlg:Landroid/app/Dialog;
-
-    if-ne v0, v1, :cond_c
-
-    const/4 v0, 0x0
-
-    # setter for: Ldev/palettelab/PaletteDock;->current:Landroid/app/Dialog;
-    invoke-static {v0}, Ldev/palettelab/PaletteDock;->access$102(Landroid/app/Dialog;)Landroid/app/Dialog;
-
-    :cond_c
     return-void
 .end method

@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 114
+    .line 131
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$dialog:Landroid/app/Dialog;
 
     iput-object p2, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$a:Landroid/app/Activity;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 115
+    .line 132
     iget-object v0, p0, Lcom/eureka/keytools/ToolsOverlay$3;->val$dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V

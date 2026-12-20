@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildDetect()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 308
+    .line 407
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$12;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,14 +37,16 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 3
+    .registers 4
 
     .prologue
-    .line 308
+    .line 408
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$12;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->toggleSaved()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1800(Ldev/palettelab/PaletteLabPanel;)V
+    const/4 v1, 0x1
+
+    # invokes: Ldev/palettelab/PaletteLabPanel;->showPage(I)V
+    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$900(Ldev/palettelab/PaletteLabPanel;I)V
 
     return-void
 .end method

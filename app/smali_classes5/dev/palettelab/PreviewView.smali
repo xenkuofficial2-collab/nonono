@@ -156,13 +156,13 @@
     .registers 14
 
     .prologue
-    const/high16 v11, 0x41400000    # 12.0f
+    const/high16 v11, 0x41600000    # 14.0f
 
     const/4 v6, 0x0
 
-    const/4 v1, 0x0
+    const/high16 v10, 0x40800000    # 4.0f
 
-    const/high16 v10, 0x41600000    # 14.0f
+    const/4 v1, 0x0
 
     const/4 v7, 0x1
 
@@ -313,7 +313,7 @@
 
     cmpl-double v0, v8, v10
 
-    if-lez v0, :cond_341
+    if-lez v0, :cond_347
 
     iget-object v0, p0, Ldev/palettelab/PreviewView;->cols:Ljava/util/List;
 
@@ -502,7 +502,7 @@
     :cond_129
     iget v0, p0, Ldev/palettelab/PreviewView;->template:I
 
-    if-ne v0, v7, :cond_298
+    if-ne v0, v7, :cond_29e
 
     .line 63
     const/high16 v0, 0x41800000    # 16.0f
@@ -531,11 +531,11 @@
 
     iget v0, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v0, v11
+    mul-float/2addr v0, v10
 
     iget v2, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v10
 
     iget-object v3, p0, Ldev/palettelab/PreviewView;->p:Landroid/graphics/Paint;
 
@@ -584,7 +584,7 @@
 
     iget v3, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v11
 
     add-float/2addr v2, v3
 
@@ -632,7 +632,7 @@
 
     iget v3, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v11
 
     add-float/2addr v2, v3
 
@@ -664,7 +664,7 @@
 
     iget v3, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v11
 
     add-float/2addr v0, v3
 
@@ -752,7 +752,7 @@
 
     iget v3, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v11
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setTextSize(F)V
 
@@ -839,13 +839,17 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    iget v0, p0, Ldev/palettelab/PreviewView;->d:F
-
-    mul-float/2addr v0, v11
+    const/high16 v0, 0x41400000    # 12.0f
 
     iget v1, p0, Ldev/palettelab/PreviewView;->d:F
 
-    mul-float/2addr v1, v11
+    mul-float/2addr v0, v1
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    iget v3, p0, Ldev/palettelab/PreviewView;->d:F
+
+    mul-float/2addr v1, v3
 
     iget-object v3, p0, Ldev/palettelab/PreviewView;->p:Landroid/graphics/Paint;
 
@@ -874,9 +878,11 @@
 
     iget-object v0, p0, Ldev/palettelab/PreviewView;->p:Landroid/graphics/Paint;
 
-    iget v1, p0, Ldev/palettelab/PreviewView;->d:F
+    const/high16 v1, 0x41400000    # 12.0f
 
-    mul-float/2addr v1, v11
+    iget v3, p0, Ldev/palettelab/PreviewView;->d:F
+
+    mul-float/2addr v1, v3
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
@@ -910,12 +916,12 @@
     goto/16 :goto_13
 
     .line 80
-    :cond_298
+    :cond_29e
     iget v0, p0, Ldev/palettelab/PreviewView;->template:I
 
     const/4 v2, 0x2
 
-    if-ne v0, v2, :cond_2fe
+    if-ne v0, v2, :cond_304
 
     .line 81
     const/high16 v0, 0x41900000    # 18.0f
@@ -958,7 +964,7 @@
     move v0, v7
 
     .line 83
-    :goto_2bb
+    :goto_2c1
     if-ge v0, v5, :cond_13
 
     .line 84
@@ -1036,17 +1042,17 @@
     .line 83
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_2bb
+    goto :goto_2c1
 
     .line 90
-    :cond_2fe
+    :cond_304
     new-array v0, v5, [I
 
     move v2, v6
 
     .line 91
-    :goto_301
-    if-ge v2, v5, :cond_30c
+    :goto_307
+    if-ge v2, v5, :cond_312
 
     invoke-direct {p0, v2}, Ldev/palettelab/PreviewView;->col(I)I
 
@@ -1056,11 +1062,11 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_301
+    goto :goto_307
 
     .line 92
-    :cond_30c
-    if-ne v5, v7, :cond_33f
+    :cond_312
+    if-ne v5, v7, :cond_345
 
     const/4 v2, 0x2
 
@@ -1075,7 +1081,7 @@
     aput v0, v5, v7
 
     .line 93
-    :goto_319
+    :goto_31f
     iget-object v8, p0, Ldev/palettelab/PreviewView;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/LinearGradient;
@@ -1116,12 +1122,12 @@
 
     goto/16 :goto_13
 
-    :cond_33f
+    :cond_345
     move-object v5, v0
 
-    goto :goto_319
+    goto :goto_31f
 
-    :cond_341
+    :cond_347
     move-object v0, v1
 
     goto/16 :goto_90

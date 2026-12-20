@@ -3,12 +3,12 @@
 .source "PaletteLabPanel.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildDetect()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 302
+    .line 376
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,106 +36,43 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 7
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .registers 8
 
     .prologue
-    .line 303
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
+    const/4 v4, 0x1
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
+    .line 378
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
 
-    if-lez v0, :cond_58
+    if-ne v0, v4, :cond_1c
 
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v0
-
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v1
 
-    add-int/lit8 v1, v1, -0x1
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
-    move-result-object v0
+    move-result v3
 
-    check-cast v0, Ljava/lang/String;
+    int-to-float v3, v3
 
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v2
-
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
-
-    move-result v1
-
-    add-int/lit8 v3, v1, -0x1
-
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v1
-
-    iget-object v4, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v4}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
-
-    move-result v4
-
-    invoke-interface {v1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/String;
-
-    invoke-interface {v2, v3, v1}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
-
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v1
-
-    iget-object v2, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v2}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
 
-    invoke-interface {v1, v2, v0}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
+    div-float/2addr v1, v2
 
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
+    # invokes: Ldev/palettelab/PaletteLabPanel;->pickSwatchAt(F)V
+    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$1400(Ldev/palettelab/PaletteLabPanel;F)V
 
-    # operator-- for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1510(Ldev/palettelab/PaletteLabPanel;)I
-
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$10;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->drawEditor()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1700(Ldev/palettelab/PaletteLabPanel;)V
-
-    :cond_58
-    return-void
+    .line 379
+    :cond_1c
+    return v4
 .end method

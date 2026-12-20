@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->drawEditor()V
+    value = Ldev/palettelab/PaletteLabPanel;->buildSaved()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,14 @@
 # instance fields
 .field final synthetic this$0:Ldev/palettelab/PaletteLabPanel;
 
-.field final synthetic val$idx:I
-
 
 # direct methods
-.method constructor <init>(Ldev/palettelab/PaletteLabPanel;I)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Ldev/palettelab/PaletteLabPanel;)V
+    .registers 2
 
     .prologue
-    .line 535
+    .line 587
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$30;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    iput p2, p0, Ldev/palettelab/PaletteLabPanel$30;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,21 +37,39 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 6
 
     .prologue
-    .line 535
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$30;->this$0:Ldev/palettelab/PaletteLabPanel;
+    .line 589
+    new-instance v0, Landroid/content/Intent;
 
-    iget v1, p0, Ldev/palettelab/PaletteLabPanel$30;->val$idx:I
+    const-string v1, "android.intent.action.OPEN_DOCUMENT"
 
-    # setter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$1502(Ldev/palettelab/PaletteLabPanel;I)I
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$30;->this$0:Ldev/palettelab/PaletteLabPanel;
+    .line 590
+    const-string v1, "android.intent.category.OPENABLE"
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->drawEditor()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1700(Ldev/palettelab/PaletteLabPanel;)V
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
+    const-string v1, "*/*"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 591
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$30;->this$0:Ldev/palettelab/PaletteLabPanel;
+
+    # getter for: Ldev/palettelab/PaletteLabPanel;->host:Landroid/app/Activity;
+    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1100(Ldev/palettelab/PaletteLabPanel;)Landroid/app/Activity;
+
+    move-result-object v1
+
+    const/4 v2, 0x3
+
+    iget-object v3, p0, Ldev/palettelab/PaletteLabPanel$30;->this$0:Ldev/palettelab/PaletteLabPanel;
+
+    invoke-static {v1, v0, v2, v3}, Ldev/palettelab/PickerActivity;->launch(Landroid/app/Activity;Landroid/content/Intent;ILdev/palettelab/PickerActivity$Callback;)V
+
+    .line 592
     return-void
 .end method

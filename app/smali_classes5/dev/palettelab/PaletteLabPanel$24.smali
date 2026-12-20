@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildSaved()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 384
+    .line 566
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$24;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,14 +37,25 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 3
+    .registers 4
 
     .prologue
-    .line 384
+    .line 566
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$24;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->showAbout()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$2800(Ldev/palettelab/PaletteLabPanel;)V
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$24;->this$0:Ldev/palettelab/PaletteLabPanel;
+
+    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
+    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$2500(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ldev/palettelab/PaletteCore;->exportHex(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v1
+
+    # invokes: Ldev/palettelab/PaletteLabPanel;->copy(Ljava/lang/String;)V
+    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$3300(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;)V
 
     return-void
 .end method

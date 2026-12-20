@@ -41,7 +41,7 @@ public class PreviewView extends View {
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
         p.setColor(col(0));
-        c.drawRoundRect(new RectF(0, 0, w, h), 14 * d, 14 * d, p);
+        c.drawRoundRect(new RectF(0, 0, w, h), 4 * d, 4 * d, p);
         if (template == 0) {
             // text colour = the other colour with the best contrast on the background
             int[] bg = PaletteCore.h2r(cols.get(0));
@@ -62,7 +62,7 @@ public class PreviewView extends View {
         } else if (template == 1) {
             float m = 16 * d;
             RectF card = new RectF(m, m, w - m, h - m);
-            p.setColor(col(1)); c.drawRoundRect(card, 12 * d, 12 * d, p);
+            p.setColor(col(1)); c.drawRoundRect(card, 4 * d, 4 * d, p);
             int t1 = ink(cols.get(1 % n));
             p.setColor(t1); p.setTypeface(Typeface.DEFAULT_BOLD); p.setTextSize(17 * d);
             c.drawText("Weekly report", card.left + 14 * d, card.top + 32 * d, p);
@@ -91,7 +91,7 @@ public class PreviewView extends View {
             for (int i = 0; i < n; i++) cs[i] = col(i);
             if (n == 1) { cs = new int[]{cs[0], cs[0]}; }
             p.setShader(new LinearGradient(0, 0, w, h, cs, null, Shader.TileMode.CLAMP));
-            c.drawRoundRect(new RectF(0, 0, w, h), 14 * d, 14 * d, p);
+            c.drawRoundRect(new RectF(0, 0, w, h), 4 * d, 4 * d, p);
             p.setShader(null);
         }
     }

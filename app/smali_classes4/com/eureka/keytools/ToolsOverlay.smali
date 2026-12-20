@@ -4,24 +4,6 @@
 
 
 # static fields
-.field private static final ACCENT:I = -0x625101
-
-.field private static final BG:I = -0xefeee7
-
-.field private static final BORDER:I = -0xcfccb6
-
-.field private static final MUTED:I = -0x554b3d
-
-.field private static final OK:I = -0x801f58
-
-.field private static final ON_ACCENT:I = -0xebe9c6
-
-.field private static final SURFACE:I = -0xe4e3d8
-
-.field private static final SURFACE_ALT:I = -0xdcdaca
-
-.field private static final TEXT:I = -0xb0b06
-
 .field private static activityRef:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -41,7 +23,7 @@
     .registers 2
 
     .prologue
-    .line 31
+    .line 21
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
@@ -57,7 +39,7 @@
     .registers 1
 
     .prologue
-    .line 34
+    .line 24
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -107,7 +89,7 @@
     .registers 2
 
     .prologue
-    .line 37
+    .line 27
     if-eqz p0, :cond_f
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
@@ -116,63 +98,172 @@
 
     if-nez v0, :cond_f
 
-    .line 38
+    .line 28
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lcom/eureka/keytools/ToolsOverlay;->activityRef:Ljava/lang/ref/WeakReference;
 
-    .line 40
+    .line 30
     :cond_f
     return-void
 .end method
 
-.method private static dp(Landroid/app/Activity;I)I
-    .registers 4
+.method private static emptySlot(Landroid/app/Activity;)Landroid/view/View;
+    .registers 10
 
     .prologue
+    const v8, -0x717682
+
+    const/high16 v4, 0x41800000    # 16.0f
+
+    const/high16 v3, 0x41600000    # 14.0f
+
+    const/high16 v7, 0x40800000    # 4.0f
+
+    const/4 v6, 0x0
+
     .line 203
-    int-to-float v0, p1
+    new-instance v0, Landroid/widget/LinearLayout;
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 204
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 205
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 206
+    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 207
+    invoke-virtual {v1, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 208
+    invoke-static {p0}, Ldev/palettelab/Zen;->d(Landroid/content/Context;)F
+
+    move-result v2
+
+    mul-float/2addr v2, v7
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 209
+    const/4 v2, 0x1
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    const v3, -0xc4c7cd
+
+    const/high16 v4, 0x40a00000    # 5.0f
+
+    invoke-static {p0}, Ldev/palettelab/Zen;->d(Landroid/content/Context;)F
+
+    move-result v5
+
+    mul-float/2addr v4, v5
+
+    invoke-static {p0}, Ldev/palettelab/Zen;->d(Landroid/content/Context;)F
+
+    move-result v5
+
+    mul-float/2addr v5, v7
+
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(IIFF)V
+
+    .line 210
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 211
+    const-string v1, "\u8fd1\u65e5"
+
+    const/high16 v2, 0x41500000    # 13.0f
+
+    sget-object v3, Ldev/palettelab/Zen;->SERIF_BOLD:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v1, v2, v8, v3}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    .line 212
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 213
+    const-string v1, "More plugins will rest here"
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    sget-object v3, Ldev/palettelab/Zen;->SANS:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v1, v2, v8, v3}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+    .line 214
+    const/high16 v2, 0x41200000    # 10.0f
 
-    mul-float/2addr v0, v1
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    move-result v2
 
-    move-result v0
+    invoke-virtual {v1, v2, v6, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    return v0
+    .line 215
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 216
+    return-object v0
 .end method
 
 .method private static openPaletteLab(Landroid/app/Activity;)V
     .registers 3
 
     .prologue
-    .line 54
+    .line 44
     :try_start_0
     invoke-static {p0}, Ldev/palettelab/PaletteDock;->show(Landroid/app/Activity;)V
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3} :catch_4
 
-    .line 58
+    .line 48
     :goto_3
     return-void
 
-    .line 55
+    .line 45
     :catch_4
     move-exception v0
 
-    .line 56
+    .line 46
     const-string v0, "Palette Lab is unavailable in this build."
 
     const/4 v1, 0x1
@@ -186,470 +277,255 @@
     goto :goto_3
 .end method
 
-.method private static panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-    .registers 5
+.method private static pluginRow(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+    .registers 14
 
     .prologue
-    .line 207
-    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+    .line 167
+    new-instance v0, Landroid/widget/LinearLayout;
 
-    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 208
-    invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 209
-    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 210
-    if-lez p3, :cond_10
-
-    invoke-virtual {v0, p3, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    .line 211
-    :cond_10
-    return-object v0
-.end method
-
-.method private static pluginRow(Landroid/app/Activity;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
-    .registers 18
-
-    .prologue
-    .line 164
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 165
+    .line 168
     const/4 v1, 0x0
 
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 166
+    .line 169
     const/16 v1, 0x10
 
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 167
-    const/16 v1, 0xc
+    .line 170
+    const/high16 v1, 0x41600000    # 14.0f
 
-    invoke-static {p0, v1}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v1}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    const/16 v3, 0xc
+    const/high16 v2, 0x41600000    # 14.0f
 
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x41600000    # 14.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    const/16 v4, 0xc
+    const/high16 v4, 0x41600000    # 14.0f
 
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
-    const/16 v5, 0xc
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    invoke-virtual {v2, v1, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 168
-    const v1, -0xe4e3d8
-
-    const/16 v3, 0x10
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v3
-
-    int-to-float v3, v3
-
-    const v4, -0xcfccb6
-
-    const/4 v5, 0x1
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    invoke-static {v1, v3, v4, v5}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v1
-
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 169
-    move-object/from16 v0, p8
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 170
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v3, -0x1
-
-    const/4 v4, -0x2
-
-    invoke-direct {v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 171
-    const/16 v3, 0xa
+    const v1, -0xe3e4e7
 
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    const/high16 v2, 0x40800000    # 4.0f
 
-    move-result v3
+    const v3, -0xc4c7cd
 
-    iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 172
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 174
-    const/16 v1, 0xf
-
-    const/4 v3, 0x1
-
-    invoke-static {p0, p1, v1, p2, v3}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-static {p0, v1, v2, v3, v4}, Ldev/palettelab/Zen;->box(Landroid/content/Context;IFIF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v1
 
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 172
+    invoke-virtual {v0, p6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 173
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x1
+
+    const/4 v3, -0x2
+
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 174
+    const/high16 v2, 0x41200000    # 10.0f
+
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
     .line 175
-    const/16 v3, 0x11
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 176
-    const v3, 0xffffff
-
-    and-int/2addr v3, p2
-
-    const/high16 v4, 0x26000000
-
-    or-int/2addr v3, v4
-
-    const/16 v4, 0xe
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    const v5, 0xffffff
-
-    and-int/2addr v5, p2
-
-    const/high16 v6, 0x66000000
-
-    or-int/2addr v5, v6
-
-    const/4 v6, 0x1
-
-    invoke-static {p0, v6}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v6
-
-    invoke-static {v3, v4, v5, v6}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 177
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/high16 v1, 0x42300000    # 44.0f
 
-    const/16 v4, 0x2e
+    invoke-static {p0, p1, v1}, Ldev/palettelab/Zen;->hanko(Landroid/content/Context;Ljava/lang/String;F)Landroid/widget/TextView;
 
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    move-result-object v1
+
+    .line 178
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v3, 0x42300000    # 44.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    const/high16 v4, 0x42300000    # 44.0f
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
-    const/16 v5, 0x2e
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 179
+    const/16 v3, 0x30
+
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+
+    .line 180
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 182
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 180
-    const/4 v3, 0x1
-
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 181
-    const/16 v3, 0xc
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v3
-
-    const/4 v4, 0x0
-
-    const/16 v5, 0xa
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v1, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 182
-    const/16 v3, 0x10
-
-    const v4, -0xb0b06
-
-    const/4 v5, 0x1
-
-    invoke-static {p0, p3, v3, v4, v5}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v3
-
     .line 183
-    const/16 v4, 0x9
-
-    const v5, -0x625101
-
-    const/4 v6, 0x1
-
-    invoke-static {p0, p4, v4, v5, v6}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 184
-    const v5, 0x3dcccccd    # 0.1f
-
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setLetterSpacing(F)V
-
-    .line 185
-    const/4 v5, 0x0
-
-    const/4 v6, 0x2
-
-    invoke-static {p0, v6}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v6
-
-    const/4 v7, 0x0
-
-    const/4 v8, 0x3
-
-    invoke-static {p0, v8}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v8
-
-    invoke-virtual {v4, v5, v6, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 186
-    const/16 v5, 0xc
-
-    const v6, -0x554b3d
-
-    const/4 v7, 0x0
-
-    invoke-static {p0, p5, v5, v6, v7}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v5
-
-    .line 187
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 188
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 189
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 190
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, 0x0
-
-    const/4 v5, -0x2
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    invoke-direct {v3, v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 192
-    const/16 v3, 0xd
-
-    if-eqz p7, :cond_14f
-
-    const v1, -0xebe9c6
-
-    :goto_103
-    const/4 v4, 0x1
-
-    invoke-static {p0, p6, v3, v1, v4}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 193
-    const/16 v1, 0x11
-
-    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 194
-    const/16 v1, 0xe
-
-    invoke-static {p0, v1}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v1
-
-    const/16 v4, 0x9
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v4
-
-    const/16 v5, 0xe
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    const/16 v6, 0x9
-
-    invoke-static {p0, v6}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v6
-
-    invoke-virtual {v3, v1, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 195
-    if-eqz p7, :cond_153
-
-    const v1, -0x625101
-
-    const/16 v4, 0xc
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    const v5, -0x625101
-
-    const/4 v6, 0x0
-
-    invoke-static {v1, v4, v5, v6}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v1
-
-    :goto_13c
-    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 197
-    move-object/from16 v0, p8
-
-    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 198
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x2
-
-    const/4 v5, -0x2
-
-    invoke-direct {v1, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 199
-    return-object v2
-
-    .line 192
-    :cond_14f
-    const v1, -0xb0b06
-
-    goto :goto_103
-
-    .line 196
-    :cond_153
-    const v1, -0xdcdaca
-
-    const/16 v4, 0xc
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    const v5, -0xcfccb6
-
-    const/4 v6, 0x1
-
-    invoke-static {p0, v6}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v6
-
-    invoke-static {v1, v4, v5, v6}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v1
-
-    goto :goto_13c
-.end method
-
-.method private static sectionLabel(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-    .registers 7
-
-    .prologue
-    const/16 v4, 0x8
-
-    .line 156
-    const/16 v0, 0xa
-
-    const v1, -0x554b3d
-
     const/4 v2, 0x1
 
-    invoke-static {p0, p1, v0, v1, v2}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    move-result-object v0
+    .line 184
+    const/high16 v2, 0x41600000    # 14.0f
 
-    .line 157
-    const v1, 0x3e19999a    # 0.15f
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLetterSpacing(F)V
-
-    .line 158
-    const/4 v1, 0x2
-
-    invoke-static {p0, v1}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v1
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     const/4 v3, 0x0
 
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    const/high16 v4, 0x41200000    # 10.0f
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
-    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/4 v5, 0x0
 
-    .line 159
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 185
+    const/high16 v2, 0x41900000    # 18.0f
+
+    const v3, -0x101624
+
+    sget-object v4, Ldev/palettelab/Zen;->SERIF_BOLD:Landroid/graphics/Typeface;
+
+    invoke-static {p0, p2, v2, v3, v4}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 186
+    const v2, -0x27bcd6
+
+    invoke-static {p0, p3, v2}, Ldev/palettelab/Zen;->kicker(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    .line 187
+    const/high16 v3, 0x41000000    # 8.0f
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 188
+    const/4 v3, 0x0
+
+    const/high16 v4, 0x40800000    # 4.0f
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    const/high16 v6, 0x40c00000    # 6.0f
+
+    invoke-static {p0, v6}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v6
+
+    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 189
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 190
+    const/high16 v2, 0x41400000    # 12.0f
+
+    const v3, -0x717682
+
+    sget-object v4, Ldev/palettelab/Zen;->SANS:Landroid/graphics/Typeface;
+
+    invoke-static {p0, p4, v2, v3, v4}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    .line 191
+    const/4 v3, 0x0
+
+    const v4, 0x3f99999a    # 1.2f
+
+    invoke-virtual {v2, v3, v4}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 192
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 193
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, 0x0
+
+    const/4 v4, -0x2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-direct {v2, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 195
+    const/4 v1, 0x1
+
+    invoke-static {p0, p5, v1}, Ldev/palettelab/Zen;->button(Landroid/content/Context;Ljava/lang/String;Z)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 196
+    invoke-virtual {v1, p6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 197
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x2
+
+    const/4 v4, -0x2
+
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 198
     return-object v0
 .end method
 
@@ -657,7 +533,7 @@
     .registers 2
 
     .prologue
-    .line 43
+    .line 33
     sget-object v0, Lcom/eureka/keytools/ToolsOverlay;->activityRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -666,7 +542,7 @@
 
     check-cast v0, Landroid/app/Activity;
 
-    .line 44
+    .line 34
     if-eqz v0, :cond_16
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -681,12 +557,12 @@
 
     if-eqz v1, :cond_17
 
-    .line 48
+    .line 38
     :cond_16
     :goto_16
     return-void
 
-    .line 45
+    .line 35
     :cond_17
     new-instance v1, Lcom/eureka/keytools/ToolsOverlay$1;
 
@@ -698,25 +574,35 @@
 .end method
 
 .method private static showOnUiThread(Landroid/app/Activity;)V
-    .registers 14
+    .registers 16
 
     .prologue
-    .line 63
+    const/4 v5, 0x0
+
+    const/4 v14, -0x1
+
+    const/4 v13, -0x2
+
+    const/4 v12, 0x1
+
+    const/4 v11, 0x0
+
+    .line 53
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_c
 
-    .line 153
-    :goto_6
+    .line 163
+    :goto_b
     return-void
 
-    .line 64
-    :cond_7
+    .line 54
+    :cond_c
     sget-object v0, Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_1d
 
     sget-object v0, Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
 
@@ -724,225 +610,177 @@
 
     move-result v0
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_1d
 
     sget-object v0, Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 66
-    :cond_18
-    new-instance v9, Landroid/app/Dialog;
+    .line 56
+    :cond_1d
+    new-instance v7, Landroid/app/Dialog;
 
-    invoke-direct {v9, p0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
+    invoke-direct {v7, p0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 67
-    sput-object v9, Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
+    .line 57
+    sput-object v7, Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
 
-    .line 68
-    const/4 v0, 0x1
+    .line 58
+    invoke-virtual {v7, v12}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    invoke-virtual {v9, v0}, Landroid/app/Dialog;->requestWindowFeature(I)Z
-
-    .line 70
-    new-instance v10, Landroid/widget/LinearLayout;
-
-    invoke-direct {v10, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 71
-    const/4 v0, 0x1
-
-    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 72
-    const/16 v0, 0x10
-
-    invoke-static {p0, v0}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    .line 59
+    invoke-static {p0}, Ldev/palettelab/Zen;->d(Landroid/content/Context;)F
 
     move-result v0
 
-    const/16 v1, 0x10
+    .line 61
+    new-instance v8, Landroid/widget/LinearLayout;
 
-    invoke-static {p0, v1}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-direct {v8, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 62
+    invoke-virtual {v8, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 63
+    const/high16 v1, 0x41a00000    # 20.0f
+
+    invoke-static {p0, v1}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    const/16 v2, 0x10
+    const/high16 v2, 0x41200000    # 10.0f
 
-    invoke-static {p0, v2}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
-    const/16 v3, 0xc
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v3
-
-    invoke-virtual {v10, v0, v1, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 73
-    const v0, -0xefeee7
-
-    const/16 v1, 0x16
-
-    invoke-static {p0, v1}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    const v2, -0xcfccb6
-
-    const/4 v3, 0x1
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    invoke-static {v0, v1, v2, v3}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
+    const/high16 v4, 0x41b00000    # 22.0f
 
-    move-result-object v0
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
-    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    move-result v4
 
-    .line 76
+    invoke-virtual {v8, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 64
+    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 65
+    const v2, -0xebebed
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 66
+    const/16 v2, 0x8
+
+    new-array v2, v2, [F
+
+    const/high16 v3, 0x41600000    # 14.0f
+
+    mul-float/2addr v3, v0
+
+    aput v3, v2, v11
+
+    const/high16 v3, 0x41600000    # 14.0f
+
+    mul-float/2addr v3, v0
+
+    aput v3, v2, v12
+
+    const/4 v3, 0x2
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    mul-float/2addr v4, v0
+
+    aput v4, v2, v3
+
+    const/4 v3, 0x3
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    mul-float/2addr v4, v0
+
+    aput v4, v2, v3
+
+    const/4 v3, 0x4
+
+    aput v5, v2, v3
+
+    const/4 v3, 0x5
+
+    aput v5, v2, v3
+
+    const/4 v3, 0x6
+
+    aput v5, v2, v3
+
+    const/4 v3, 0x7
+
+    aput v5, v2, v3
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
+
+    .line 67
+    float-to-int v0, v0
+
+    invoke-static {v12, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    const v2, -0xc4c7cd
+
+    invoke-virtual {v1, v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 68
+    invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 71
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 77
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 78
-    const/16 v1, 0x10
+    .line 72
+    const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 80
-    new-instance v1, Landroid/widget/LinearLayout;
+    .line 73
+    new-instance v1, Landroid/view/View;
 
-    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 81
-    const/4 v2, 0x1
+    .line 74
+    const v2, -0xc4c7cd
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/high16 v3, 0x40000000    # 2.0f
 
-    .line 82
-    const-string v2, "PLUGIN SHELF"
-
-    const/16 v3, 0xa
-
-    const v4, -0x554b3d
-
-    const/4 v5, 0x1
-
-    invoke-static {p0, v2, v3, v4, v5}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-static {p0, v2, v3, v11, v5}, Ldev/palettelab/Zen;->box(Landroid/content/Context;IFIF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v2
 
-    .line 83
-    const v3, 0x3e19999a    # 0.15f
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setLetterSpacing(F)V
-
-    .line 84
-    const-string v3, "Tools"
-
-    const/16 v4, 0x1a
-
-    const v5, -0xb0b06
-
-    const/4 v6, 0x1
-
-    invoke-static {p0, v3, v4, v5, v6}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 85
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 86
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 87
+    .line 75
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v3, 0x0
+    const/high16 v3, 0x42100000    # 36.0f
 
-    const/4 v4, -0x2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    invoke-direct {v2, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 89
-    const-string v1, "\u00d7"
-
-    const/16 v2, 0x18
-
-    const v3, -0xb0b06
-
-    const/4 v4, 0x0
-
-    invoke-static {p0, v1, v2, v3, v4}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    .line 90
-    const/16 v2, 0x11
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 91
-    const v2, -0xdcdaca
-
-    const/16 v3, 0xc
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    int-to-float v3, v3
+    const/high16 v4, 0x40400000    # 3.0f
 
-    const v4, -0xcfccb6
-
-    const/4 v5, 0x1
-
-    invoke-static {p0, v5}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v5
-
-    invoke-static {v2, v3, v4, v5}, Lcom/eureka/keytools/ToolsOverlay;->panel(IFII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 92
-    new-instance v2, Lcom/eureka/keytools/ToolsOverlay$2;
-
-    invoke-direct {v2, v9}, Lcom/eureka/keytools/ToolsOverlay$2;-><init>(Landroid/app/Dialog;)V
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 95
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v3, 0x28
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
-
-    move-result v3
-
-    const/16 v4, 0x28
-
-    invoke-static {p0, v4}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
@@ -950,330 +788,472 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 96
-    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 98
-    const-string v0, "Plugins open as panels over your editor."
-
-    const/16 v1, 0xc
-
-    const v2, -0x554b3d
-
-    const/4 v3, 0x0
-
-    invoke-static {p0, v0, v1, v2, v3}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 99
+    .line 76
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v2, -0x1
+    const/high16 v2, 0x41400000    # 12.0f
 
-    const/4 v3, -0x2
-
-    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 100
-    const/16 v2, 0x8
-
-    invoke-static {p0, v2}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
-    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-direct {v1, v14, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 101
-    const/16 v2, 0xa
+    invoke-virtual {v8, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {p0, v2}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    .line 79
+    new-instance v0, Landroid/widget/LinearLayout;
 
-    move-result v2
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    .line 80
+    const/16 v1, 0x10
 
-    .line 102
-    invoke-virtual {v10, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 105
-    new-instance v11, Landroid/widget/ScrollView;
+    .line 81
+    new-instance v1, Landroid/widget/LinearLayout;
 
-    invoke-direct {v11, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 106
-    const/4 v0, 0x0
+    .line 82
+    invoke-virtual {v1, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    invoke-virtual {v11, v0}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
+    .line 83
+    new-instance v2, Landroid/widget/LinearLayout;
 
-    .line 107
-    const/4 v0, 0x0
+    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v11, v0}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+    .line 84
+    const/16 v3, 0x10
 
-    .line 108
-    new-instance v12, Landroid/widget/LinearLayout;
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    invoke-direct {v12, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    .line 85
+    const-string v3, "\u9053\u5177"
 
-    .line 109
-    const/4 v0, 0x1
+    const/high16 v4, 0x41500000    # 13.0f
 
-    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const v5, -0x27bcd6
 
-    .line 111
-    const-string v0, "PLUGINS"
+    sget-object v6, Ldev/palettelab/Zen;->SERIF_BOLD:Landroid/graphics/Typeface;
 
-    invoke-static {p0, v0}, Lcom/eureka/keytools/ToolsOverlay;->sectionLabel(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p0, v3, v4, v5, v6}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
-    move-result-object v0
+    move-result-object v3
 
-    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 112
-    const-string v1, "PL"
+    .line 86
+    const-string v3, "PLUGIN SHELF"
 
-    const/16 v2, -0x759b
+    const v4, -0x717682
 
-    const-string v3, "Palette Lab"
+    invoke-static {p0, v3, v4}, Ldev/palettelab/Zen;->kicker(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    const-string v4, "COLOUR  \u00b7  DOCKED PANEL"
+    move-result-object v3
 
-    const-string v5, "Pick one colour and get ~1,400 matching palettes. Opens as a panel over the editor, and can sample colours straight from your live preview. Export as ASE, HEX, CSS or After Effects."
+    .line 87
+    const/high16 v4, 0x41000000    # 8.0f
 
-    const-string v6, "Open"
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
-    const/4 v7, 0x1
+    move-result v4
 
-    new-instance v8, Lcom/eureka/keytools/ToolsOverlay$3;
+    invoke-virtual {v3, v4, v11, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-direct {v8, v9, p0}, Lcom/eureka/keytools/ToolsOverlay$3;-><init>(Landroid/app/Dialog;Landroid/app/Activity;)V
+    .line 88
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    move-object v0, p0
+    .line 89
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static/range {v0 .. v8}, Lcom/eureka/keytools/ToolsOverlay;->pluginRow(Landroid/app/Activity;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
+    .line 90
+    const-string v2, "Tools"
 
-    move-result-object v0
+    const/high16 v3, 0x41f00000    # 30.0f
 
-    invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const v4, -0x101624
 
-    .line 118
-    invoke-virtual {v11, v12}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    sget-object v5, Ldev/palettelab/Zen;->SERIF:Landroid/graphics/Typeface;
 
-    .line 119
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {p0, v2, v3, v4, v5}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
-    const/4 v1, -0x1
+    move-result-object v2
 
-    const/4 v2, 0x0
+    .line 91
+    const/high16 v3, 0x40c00000    # 6.0f
 
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-direct {v0, v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v10, v11, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 121
-    new-instance v0, Landroid/view/View;
-
-    invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 122
-    const v1, -0xcfccb6
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-
-    .line 123
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v2, -0x1
-
-    const/4 v3, 0x1
-
-    invoke-static {p0, v3}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v2, v11, v3, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 124
-    const/16 v2, 0xa
+    .line 92
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {p0, v2}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    .line 93
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-direct {v2, v11, v13, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 95
+    const-string v1, "\u00d7"
+
+    const/high16 v2, 0x41b00000    # 22.0f
+
+    const v3, -0x101624
+
+    sget-object v4, Ldev/palettelab/Zen;->SANS:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v1, v2, v3, v4}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 96
+    const/16 v2, 0x11
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 97
+    const/high16 v2, 0x40400000    # 3.0f
+
+    const v3, -0xc4c7cd
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v11, v2, v3, v4}, Ldev/palettelab/Zen;->box(Landroid/content/Context;IFIF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 98
+    new-instance v2, Lcom/eureka/keytools/ToolsOverlay$2;
+
+    invoke-direct {v2, v7}, Lcom/eureka/keytools/ToolsOverlay$2;-><init>(Landroid/app/Dialog;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 101
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v3, 0x42180000    # 38.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    const/high16 v4, 0x42180000    # 38.0f
+
+    invoke-static {p0, v4}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 102
+    invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 104
+    const-string v0, "Plugins open as panels over your editor."
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    const v2, -0x717682
+
+    sget-object v3, Ldev/palettelab/Zen;->SANS:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v0, v1, v2, v3}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 105
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v1, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 106
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 125
-    const/16 v2, 0x8
+    .line 107
+    const/high16 v2, 0x41800000    # 16.0f
 
-    invoke-static {p0, v2}, Lcom/eureka/keytools/ToolsOverlay;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
+    .line 108
+    invoke-virtual {v8, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 111
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 112
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 113
+    const-string v1, "\u62e1\u5f35"
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    const v3, -0x27bcd6
+
+    sget-object v4, Ldev/palettelab/Zen;->SERIF_BOLD:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v1, v2, v3, v4}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 114
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 115
+    const-string v1, "PLUGINS"
+
+    const v2, -0x717682
+
+    invoke-static {p0, v1, v2}, Ldev/palettelab/Zen;->kicker(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 116
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x41200000    # 10.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-virtual {v1, v2, v11, v3, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 117
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 118
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 119
+    const v2, -0xc4c7cd
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 120
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v3}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    div-int/lit8 v3, v3, 0x2
+
+    add-int/lit8 v3, v3, 0x1
+
+    invoke-static {v12, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    invoke-direct {v2, v11, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 121
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v1, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 122
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 123
+    invoke-virtual {v8, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 125
+    new-instance v9, Landroid/widget/ScrollView;
+
+    invoke-direct {v9, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
     .line 126
-    invoke-virtual {v10, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v9, v11}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+
+    .line 127
+    new-instance v10, Landroid/widget/LinearLayout;
+
+    invoke-direct {v10, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 128
-    const-string v0, "Panels float over the editor. Your project and timeline are left unchanged."
+    invoke-virtual {v10, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v1, 0xa
+    .line 129
+    const-string v1, "\u8272"
 
-    const v2, -0x554b3d
+    const-string v2, "Palette Lab"
 
-    const/4 v3, 0x0
+    const-string v3, "COLOUR  \u00b7  DETECT  \u00b7  PALETTES"
 
-    invoke-static {p0, v0, v1, v2, v3}, Lcom/eureka/keytools/ToolsOverlay;->text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    const-string v4, "Scans your live preview, finds the shapes and colours in it, then builds about 1,400 matching palettes. Export as ASE, HEX, CSS or After Effects."
+
+    const-string v5, "Open"
+
+    new-instance v6, Lcom/eureka/keytools/ToolsOverlay$3;
+
+    invoke-direct {v6, v7, p0}, Lcom/eureka/keytools/ToolsOverlay$3;-><init>(Landroid/app/Dialog;Landroid/app/Activity;)V
+
+    move-object v0, p0
+
+    invoke-static/range {v0 .. v6}, Lcom/eureka/keytools/ToolsOverlay;->pluginRow(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 129
+    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 134
+    invoke-static {p0}, Lcom/eureka/keytools/ToolsOverlay;->emptySlot(Landroid/app/Activity;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 135
+    invoke-virtual {v9, v10}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    .line 136
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v0, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v8, v9, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 138
+    const-string v0, "Panels float over the editor. Your project and timeline are never touched."
+
+    const/high16 v1, 0x41200000    # 10.0f
+
+    const v2, -0x717682
+
+    sget-object v3, Ldev/palettelab/Zen;->SANS:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v0, v1, v2, v3}, Ldev/palettelab/Zen;->text(Landroid/content/Context;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 139
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 130
-    invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .line 140
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 132
-    invoke-virtual {v9, v10}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
+    invoke-direct {v1, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 133
+    .line 141
+    const/high16 v2, 0x41600000    # 14.0f
+
+    invoke-static {p0, v2}, Ldev/palettelab/Zen;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 142
+    invoke-virtual {v8, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 144
+    invoke-virtual {v7, v8}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
+
+    .line 145
     new-instance v0, Lcom/eureka/keytools/ToolsOverlay$4;
 
-    invoke-direct {v0, v9}, Lcom/eureka/keytools/ToolsOverlay$4;-><init>(Landroid/app/Dialog;)V
+    invoke-direct {v0, v7}, Lcom/eureka/keytools/ToolsOverlay$4;-><init>(Landroid/app/Dialog;)V
 
-    invoke-virtual {v9, v0}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+    invoke-virtual {v7, v0}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 139
-    invoke-virtual {v9}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+    .line 151
+    invoke-virtual {v7}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 140
-    if-eqz v0, :cond_1e4
+    .line 152
+    if-eqz v0, :cond_292
 
-    .line 141
+    .line 153
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    const/4 v2, 0x0
-
-    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v1, v11}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 142
-    const/4 v1, -0x1
+    .line 154
+    invoke-virtual {v0, v14, v13}, Landroid/view/Window;->setLayout(II)V
 
-    const/4 v2, -0x2
-
-    invoke-virtual {v0, v1, v2}, Landroid/view/Window;->setLayout(II)V
-
-    .line 143
-    const/16 v1, 0x11
+    .line 155
+    const/16 v1, 0x50
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setGravity(I)V
 
-    .line 144
+    .line 156
     invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
 
     move-result-object v1
 
-    .line 145
-    const v2, 0x3f19999a    # 0.6f
+    .line 157
+    const v2, 0x3f0ccccd    # 0.55f
 
     iput v2, v1, Landroid/view/WindowManager$LayoutParams;->dimAmount:F
 
-    .line 146
+    .line 158
     const/4 v2, 0x2
 
     invoke-virtual {v0, v2}, Landroid/view/Window;->addFlags(I)V
 
-    .line 147
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
-
-    .line 148
-    int-to-float v2, v2
-
-    const v3, 0x3f51eb85    # 0.82f
-
-    mul-float/2addr v2, v3
-
-    float-to-int v2, v2
-
-    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->height:I
-
-    .line 149
-    const/4 v2, 0x0
-
-    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->horizontalMargin:F
-
-    .line 150
+    .line 159
     invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 152
-    :cond_1e4
-    invoke-virtual {v9}, Landroid/app/Dialog;->show()V
+    .line 160
+    const v1, 0x1030056
 
-    goto/16 :goto_6
-.end method
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
-.method private static text(Landroid/app/Activity;Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    .registers 9
+    .line 162
+    :cond_292
+    invoke-virtual {v7}, Landroid/app/Dialog;->show()V
 
-    .prologue
-    const/4 v1, 0x0
-
-    .line 215
-    new-instance v2, Landroid/widget/TextView;
-
-    invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 216
-    invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 217
-    int-to-float v0, p2
-
-    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 218
-    invoke-virtual {v2, p3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 219
-    const-string v3, "sans-serif"
-
-    if-eqz p4, :cond_20
-
-    const/4 v0, 0x1
-
-    :goto_15
-    invoke-static {v3, v0}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v0
-
-    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 220
-    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-
-    .line 221
-    return-object v2
-
-    :cond_20
-    move v0, v1
-
-    .line 219
-    goto :goto_15
+    goto/16 :goto_b
 .end method

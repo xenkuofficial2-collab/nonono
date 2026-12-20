@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildDiscover()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,14 +20,31 @@
 # instance fields
 .field final synthetic this$0:Ldev/palettelab/PaletteLabPanel;
 
+.field final synthetic val$hue:Landroid/widget/SeekBar;
+
+.field final synthetic val$sat:Landroid/widget/SeekBar;
+
+.field final synthetic val$val:Landroid/widget/SeekBar;
+
 
 # direct methods
-.method constructor <init>(Ldev/palettelab/PaletteLabPanel;)V
-    .registers 2
+.method constructor <init>(Ldev/palettelab/PaletteLabPanel;Landroid/widget/SeekBar;Landroid/widget/SeekBar;Landroid/widget/SeekBar;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .prologue
-    .line 332
+    .line 445
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
+
+    iput-object p2, p0, Ldev/palettelab/PaletteLabPanel$14;->val$hue:Landroid/widget/SeekBar;
+
+    iput-object p3, p0, Ldev/palettelab/PaletteLabPanel$14;->val$sat:Landroid/widget/SeekBar;
+
+    iput-object p4, p0, Ldev/palettelab/PaletteLabPanel$14;->val$val:Landroid/widget/SeekBar;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -37,120 +54,100 @@
 
 # virtual methods
 .method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
-    .registers 14
+    .registers 11
 
     .prologue
-    const-wide v8, 0x408f400000000000L    # 1000.0
+    const/4 v6, 0x0
 
-    .line 336
-    if-nez p3, :cond_8
+    const/high16 v3, 0x42c80000    # 100.0f
 
-    .line 340
-    :goto_7
+    const/4 v5, 0x1
+
+    .line 449
+    if-nez p3, :cond_7
+
+    .line 452
+    :goto_6
     return-void
 
-    .line 337
-    :cond_8
-    const-wide v0, 0x3fa999999999999aL    # 0.05
+    .line 450
+    :cond_7
+    const/4 v0, 0x3
 
-    const-wide v2, 0x3fedc28f5c28f5c3L    # 0.93
+    new-array v0, v0, [F
 
-    iget-object v4, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$14;->val$hue:Landroid/widget/SeekBar;
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sbL:Landroid/widget/SeekBar;
-    invoke-static {v4}, Ldev/palettelab/PaletteLabPanel;->access$2000(Ldev/palettelab/PaletteLabPanel;)Landroid/widget/SeekBar;
+    invoke-virtual {v1}, Landroid/widget/SeekBar;->getProgress()I
 
-    move-result-object v4
+    move-result v1
 
-    invoke-virtual {v4}, Landroid/widget/SeekBar;->getProgress()I
+    int-to-float v1, v1
 
-    move-result v4
+    aput v1, v0, v6
 
-    int-to-double v4, v4
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$14;->val$sat:Landroid/widget/SeekBar;
 
-    mul-double/2addr v2, v4
+    invoke-virtual {v1}, Landroid/widget/SeekBar;->getProgress()I
 
-    div-double/2addr v2, v8
+    move-result v1
 
-    add-double/2addr v0, v2
+    int-to-float v1, v1
 
-    const-wide v2, 0x3fd7ae147ae147aeL    # 0.37
+    div-float/2addr v1, v3
 
-    iget-object v4, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
+    aput v1, v0, v5
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sbC:Landroid/widget/SeekBar;
-    invoke-static {v4}, Ldev/palettelab/PaletteLabPanel;->access$2100(Ldev/palettelab/PaletteLabPanel;)Landroid/widget/SeekBar;
+    const/4 v1, 0x2
 
-    move-result-object v4
+    iget-object v2, p0, Ldev/palettelab/PaletteLabPanel$14;->val$val:Landroid/widget/SeekBar;
 
-    invoke-virtual {v4}, Landroid/widget/SeekBar;->getProgress()I
+    invoke-virtual {v2}, Landroid/widget/SeekBar;->getProgress()I
 
-    move-result v4
+    move-result v2
 
-    int-to-double v4, v4
+    int-to-float v2, v2
 
-    mul-double/2addr v2, v4
+    div-float/2addr v2, v3
 
-    div-double/2addr v2, v8
+    aput v2, v0, v1
 
-    const-wide v4, 0x4076800000000000L    # 360.0
+    invoke-static {v0}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    iget-object v6, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
+    move-result v0
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sbH:Landroid/widget/SeekBar;
-    invoke-static {v6}, Ldev/palettelab/PaletteLabPanel;->access$2200(Ldev/palettelab/PaletteLabPanel;)Landroid/widget/SeekBar;
+    .line 451
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    move-result-object v6
+    const-string v2, "#%06x"
 
-    invoke-virtual {v6}, Landroid/widget/SeekBar;->getProgress()I
+    new-array v3, v5, [Ljava/lang/Object;
 
-    move-result v6
+    const v4, 0xffffff
 
-    int-to-double v6, v6
+    and-int/2addr v0, v4
 
-    mul-double/2addr v4, v6
-
-    div-double/2addr v4, v8
-
-    .line 338
-    iget-object v6, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v6}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v6
-
-    iget-object v7, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->sel:I
-    invoke-static {v7}, Ldev/palettelab/PaletteLabPanel;->access$1500(Ldev/palettelab/PaletteLabPanel;)I
-
-    move-result v7
-
-    invoke-static/range {v0 .. v5}, Ldev/palettelab/PaletteCore;->l2r(DDD)[I
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
-    invoke-static {v0}, Ldev/palettelab/PaletteCore;->r2h([I)Ljava/lang/String;
+    aput-object v0, v3, v6
+
+    invoke-static {v2, v3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-interface {v6, v7, v0}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
+    # invokes: Ldev/palettelab/PaletteLabPanel;->setBase(Ljava/lang/String;Z)V
+    invoke-static {v1, v0, v5}, Ldev/palettelab/PaletteLabPanel;->access$1700(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;Z)V
 
-    .line 339
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$14;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->drawEditorLight()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1900(Ldev/palettelab/PaletteLabPanel;)V
-
-    goto :goto_7
+    goto :goto_6
 .end method
 
 .method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
     .registers 2
 
     .prologue
-    .line 333
+    .line 446
     return-void
 .end method
 
@@ -158,6 +155,6 @@
     .registers 2
 
     .prologue
-    .line 334
+    .line 447
     return-void
 .end method

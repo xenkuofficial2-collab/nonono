@@ -3,7 +3,7 @@
 .source "PaletteDock.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -18,12 +18,14 @@
 
 
 # instance fields
-.field final synthetic val$dlg:Landroid/app/Dialog;
+.field final synthetic val$host:Landroid/app/Activity;
+
+.field final synthetic val$panel:Ldev/palettelab/PaletteLabPanel;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;)V
-    .registers 2
+.method constructor <init>(Ldev/palettelab/PaletteLabPanel;Landroid/app/Activity;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -31,8 +33,10 @@
     .end annotation
 
     .prologue
-    .line 73
-    iput-object p1, p0, Ldev/palettelab/PaletteDock$2;->val$dlg:Landroid/app/Dialog;
+    .line 97
+    iput-object p1, p0, Ldev/palettelab/PaletteDock$2;->val$panel:Ldev/palettelab/PaletteLabPanel;
+
+    iput-object p2, p0, Ldev/palettelab/PaletteDock$2;->val$host:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,14 +45,33 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 3
+.method public run()V
+    .registers 5
 
     .prologue
-    .line 74
-    iget-object v0, p0, Ldev/palettelab/PaletteDock$2;->val$dlg:Landroid/app/Dialog;
+    .line 99
+    iget-object v0, p0, Ldev/palettelab/PaletteDock$2;->val$panel:Ldev/palettelab/PaletteLabPanel;
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
+    invoke-virtual {v0}, Ldev/palettelab/PaletteLabPanel;->scanStarted()V
 
+    .line 100
+    iget-object v0, p0, Ldev/palettelab/PaletteDock$2;->val$host:Landroid/app/Activity;
+
+    iget-object v1, p0, Ldev/palettelab/PaletteDock$2;->val$panel:Ldev/palettelab/PaletteLabPanel;
+
+    invoke-virtual {v1}, Ldev/palettelab/PaletteLabPanel;->savedCrop()[F
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    new-instance v3, Ldev/palettelab/PaletteDock$2$1;
+
+    invoke-direct {v3, p0}, Ldev/palettelab/PaletteDock$2$1;-><init>(Ldev/palettelab/PaletteDock$2;)V
+
+    # invokes: Ldev/palettelab/PaletteDock;->snapshot(Landroid/app/Activity;[FZLdev/palettelab/PaletteDock$Result;)V
+    invoke-static {v0, v1, v2, v3}, Ldev/palettelab/PaletteDock;->access$000(Landroid/app/Activity;[FZLdev/palettelab/PaletteDock$Result;)V
+
+    .line 105
     return-void
 .end method

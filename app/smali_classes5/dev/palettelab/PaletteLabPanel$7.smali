@@ -3,12 +3,12 @@
 .source "PaletteLabPanel.java"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildDiscover()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildDetect()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 245
+    .line 338
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$7;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,42 +36,40 @@
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+.method public onClick(Landroid/view/View;)V
     .registers 6
 
     .prologue
-    .line 247
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
+    .line 340
+    new-instance v0, Landroid/content/Intent;
 
-    move-result v0
+    const-string v1, "android.intent.action.OPEN_DOCUMENT"
 
-    if-eqz v0, :cond_d
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
+    .line 341
+    const-string v1, "android.intent.category.OPENABLE"
 
-    move-result v0
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    const/4 v1, 0x2
+    const-string v1, "image/*"
 
-    if-ne v0, v1, :cond_1a
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    :cond_d
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$7;->this$0:Ldev/palettelab/PaletteLabPanel;
+    .line 342
+    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$7;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
+    # getter for: Ldev/palettelab/PaletteLabPanel;->host:Landroid/app/Activity;
+    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1100(Ldev/palettelab/PaletteLabPanel;)Landroid/app/Activity;
 
-    move-result v1
+    move-result-object v1
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
+    const/4 v2, 0x2
 
-    move-result v2
+    iget-object v3, p0, Ldev/palettelab/PaletteLabPanel$7;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->samplePhoto(FF)V
-    invoke-static {v0, v1, v2}, Ldev/palettelab/PaletteLabPanel;->access$800(Ldev/palettelab/PaletteLabPanel;FF)V
+    invoke-static {v1, v0, v2, v3}, Ldev/palettelab/PickerActivity;->launch(Landroid/app/Activity;Landroid/content/Intent;ILdev/palettelab/PickerActivity$Callback;)V
 
-    .line 248
-    :cond_1a
-    const/4 v0, 0x1
-
-    return v0
+    .line 343
+    return-void
 .end method

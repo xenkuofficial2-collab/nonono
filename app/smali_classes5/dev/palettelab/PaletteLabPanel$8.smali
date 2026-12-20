@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildDiscover()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->buildDetect()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 267
+    .line 345
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$8;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,21 +37,28 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 267
+    .line 346
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$8;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    const/16 v1, 0x3c
+    # getter for: Ldev/palettelab/PaletteLabPanel;->areaRequester:Ljava/lang/Runnable;
+    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1200(Ldev/palettelab/PaletteLabPanel;)Ljava/lang/Runnable;
 
-    # += operator for: Ldev/palettelab/PaletteLabPanel;->shown:I
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$912(Ldev/palettelab/PaletteLabPanel;I)I
+    move-result-object v0
+
+    if-eqz v0, :cond_11
 
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$8;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # invokes: Ldev/palettelab/PaletteLabPanel;->refreshDiscover()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1000(Ldev/palettelab/PaletteLabPanel;)V
+    # getter for: Ldev/palettelab/PaletteLabPanel;->areaRequester:Ljava/lang/Runnable;
+    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1200(Ldev/palettelab/PaletteLabPanel;)Ljava/lang/Runnable;
 
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+
+    :cond_11
     return-void
 .end method

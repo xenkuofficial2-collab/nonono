@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 38
+    .line 41
     iput-object p2, p0, Ldev/palettelab/PaletteDock$1;->val$panel:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0, p1}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
@@ -37,7 +37,7 @@
     .registers 2
 
     .prologue
-    .line 39
+    .line 42
     iget-object v0, p0, Ldev/palettelab/PaletteDock$1;->val$panel:Ldev/palettelab/PaletteLabPanel;
 
     invoke-virtual {v0}, Ldev/palettelab/PaletteLabPanel;->handleBack()Z

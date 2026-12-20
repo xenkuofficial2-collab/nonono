@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->drawChips()V
+    value = Ldev/palettelab/PaletteLabPanel;->buildEditor()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,14 @@
 # instance fields
 .field final synthetic this$0:Ldev/palettelab/PaletteLabPanel;
 
-.field final synthetic val$m:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Ldev/palettelab/PaletteLabPanel;)V
+    .registers 2
 
     .prologue
-    .line 509
+    .line 570
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    iput-object p2, p0, Ldev/palettelab/PaletteLabPanel$28;->val$m:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,33 +37,25 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 6
 
     .prologue
-    .line 510
+    .line 570
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$28;->val$m:Ljava/lang/String;
+    const-string v1, "image/png"
 
-    # setter for: Ldev/palettelab/PaletteLabPanel;->mood:Ljava/lang/String;
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$3702(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, "palette.png"
 
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
+    iget-object v3, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    const/16 v1, 0x28
+    # invokes: Ldev/palettelab/PaletteLabPanel;->pngBytes()[B
+    invoke-static {v3}, Ldev/palettelab/PaletteLabPanel;->access$3500(Ldev/palettelab/PaletteLabPanel;)[B
 
-    # setter for: Ldev/palettelab/PaletteLabPanel;->shown:I
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$902(Ldev/palettelab/PaletteLabPanel;I)I
+    move-result-object v3
 
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->drawChips()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$3800(Ldev/palettelab/PaletteLabPanel;)V
-
-    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$28;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->refreshDiscover()V
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$1000(Ldev/palettelab/PaletteLabPanel;)V
+    # invokes: Ldev/palettelab/PaletteLabPanel;->saveFile(Ljava/lang/String;Ljava/lang/String;[B)V
+    invoke-static {v0, v1, v2, v3}, Ldev/palettelab/PaletteLabPanel;->access$3400(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;Ljava/lang/String;[B)V
 
     return-void
 .end method

@@ -25,7 +25,7 @@
     .registers 3
 
     .prologue
-    .line 742
+    .line 1034
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$Row;->name:Ljava/lang/String;

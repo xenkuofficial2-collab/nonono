@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 359
+    .line 522
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$19;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,25 +37,14 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 359
+    .line 522
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$19;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    iget-object v1, p0, Ldev/palettelab/PaletteLabPanel$19;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    # getter for: Ldev/palettelab/PaletteLabPanel;->cur:Ljava/util/List;
-    invoke-static {v1}, Ldev/palettelab/PaletteLabPanel;->access$1600(Ldev/palettelab/PaletteLabPanel;)Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ldev/palettelab/PaletteCore;->exportAeScript(Ljava/util/List;)Ljava/lang/String;
-
-    move-result-object v1
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->copy(Ljava/lang/String;)V
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$2400(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;)V
+    # invokes: Ldev/palettelab/PaletteLabPanel;->toggleSaved()V
+    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$2700(Ldev/palettelab/PaletteLabPanel;)V
 
     return-void
 .end method

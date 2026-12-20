@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 133
+    .line 145
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$4;->val$dialog:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 4
 
     .prologue
-    .line 135
+    .line 147
     # getter for: Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
     invoke-static {}, Lcom/eureka/keytools/ToolsOverlay;->access$200()Landroid/app/Dialog;
 
@@ -60,7 +60,7 @@
     # setter for: Lcom/eureka/keytools/ToolsOverlay;->currentDialog:Landroid/app/Dialog;
     invoke-static {v0}, Lcom/eureka/keytools/ToolsOverlay;->access$202(Landroid/app/Dialog;)Landroid/app/Dialog;
 
-    .line 136
+    .line 148
     :cond_c
     return-void
 .end method

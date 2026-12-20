@@ -3,12 +3,12 @@
 .source "PaletteLabPanel.java"
 
 # interfaces
-.implements Landroid/text/TextWatcher;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Ldev/palettelab/PaletteLabPanel;->buildDiscover()Landroid/view/View;
+    value = Ldev/palettelab/PaletteLabPanel;->create()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 204
+    .line 200
     iput-object p1, p0, Ldev/palettelab/PaletteLabPanel$4;->this$0:Ldev/palettelab/PaletteLabPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,174 +36,94 @@
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .registers 9
+.method public run()V
+    .registers 6
 
     .prologue
-    const/4 v4, 0x3
-
-    const/4 v1, 0x0
-
-    .line 208
+    .line 203
+    :try_start_0
     iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$4;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    # getter for: Ldev/palettelab/PaletteLabPanel;->setting:Z
-    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$500(Ldev/palettelab/PaletteLabPanel;)Z
+    invoke-virtual {v0}, Ldev/palettelab/PaletteLabPanel;->getAssets()Landroid/content/res/AssetManager;
 
-    move-result v0
+    move-result-object v0
 
-    if-eqz v0, :cond_b
+    const-string v1, "palettes_pack.txt"
 
-    .line 215
-    :cond_a
-    :goto_a
-    return-void
+    invoke-virtual {v0, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v0
+
+    .line 204
+    new-instance v1, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 205
+    const/16 v2, 0x4000
+
+    new-array v2, v2, [B
+
+    .line 206
+    :goto_15
+    invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
+
+    move-result v3
+
+    if-lez v3, :cond_30
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    :try_end_1f
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1f} :catch_20
+
+    goto :goto_15
 
     .line 209
-    :cond_b
-    invoke-interface {p1}, Landroid/text/Editable;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v0
+    :catch_20
+    move-exception v0
 
     .line 210
-    const-string v2, "#"
+    :goto_21
+    iget-object v0, p0, Ldev/palettelab/PaletteLabPanel$4;->this$0:Ldev/palettelab/PaletteLabPanel;
 
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_20
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    # getter for: Ldev/palettelab/PaletteLabPanel;->ui:Landroid/os/Handler;
+    invoke-static {v0}, Ldev/palettelab/PaletteLabPanel;->access$500(Ldev/palettelab/PaletteLabPanel;)Landroid/os/Handler;
 
     move-result-object v0
+
+    new-instance v1, Ldev/palettelab/PaletteLabPanel$4$1;
+
+    invoke-direct {v1, p0}, Ldev/palettelab/PaletteLabPanel$4$1;-><init>(Ldev/palettelab/PaletteLabPanel$4;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     .line 211
-    :cond_20
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    const/4 v3, 0x6
-
-    if-eq v2, v3, :cond_2d
-
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-ne v2, v4, :cond_a
-
-    .line 212
-    :cond_2d
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-ne v2, v4, :cond_50
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0}, Ljava/lang/String;->toCharArray()[C
-
-    move-result-object v3
-
-    array-length v4, v3
-
-    move v0, v1
-
-    :goto_3e
-    if-ge v0, v4, :cond_4c
-
-    aget-char v5, v3, v0
-
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_3e
-
-    :cond_4c
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 213
-    :cond_50
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "#"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ldev/palettelab/PaletteCore;->validHex(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_a
-
-    iget-object v2, p0, Ldev/palettelab/PaletteLabPanel$4;->this$0:Ldev/palettelab/PaletteLabPanel;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "#"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    # invokes: Ldev/palettelab/PaletteLabPanel;->setBase(Ljava/lang/String;Z)V
-    invoke-static {v2, v0, v1}, Ldev/palettelab/PaletteLabPanel;->access$600(Ldev/palettelab/PaletteLabPanel;Ljava/lang/String;Z)V
-
-    goto :goto_a
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
-
-    .prologue
-    .line 205
     return-void
-.end method
 
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
+    .line 207
+    :cond_30
+    :try_start_30
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .prologue
-    .line 206
-    return-void
+    .line 208
+    new-instance v0, Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object v1
+
+    # getter for: Ldev/palettelab/PaletteLabPanel;->UTF8:Ljava/nio/charset/Charset;
+    invoke-static {}, Ldev/palettelab/PaletteLabPanel;->access$600()Ljava/nio/charset/Charset;
+
+    move-result-object v2
+
+    invoke-direct {v0, v1, v2}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+
+    invoke-static {v0}, Ldev/palettelab/PaletteCore;->loadPack(Ljava/lang/String;)V
+    :try_end_43
+    .catch Ljava/lang/Throwable; {:try_start_30 .. :try_end_43} :catch_20
+
+    goto :goto_21
 .end method

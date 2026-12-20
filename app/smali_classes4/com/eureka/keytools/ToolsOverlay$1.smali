@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 45
+    .line 35
     iput-object p1, p0, Lcom/eureka/keytools/ToolsOverlay$1;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 2
 
     .prologue
-    .line 46
+    .line 36
     iget-object v0, p0, Lcom/eureka/keytools/ToolsOverlay$1;->val$activity:Landroid/app/Activity;
 
     # invokes: Lcom/eureka/keytools/ToolsOverlay;->showOnUiThread(Landroid/app/Activity;)V

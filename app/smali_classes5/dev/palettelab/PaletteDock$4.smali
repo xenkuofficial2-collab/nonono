@@ -18,14 +18,12 @@
 
 
 # instance fields
-.field final synthetic val$host:Landroid/app/Activity;
-
-.field final synthetic val$panel:Ldev/palettelab/PaletteLabPanel;
+.field final synthetic val$dlg:Landroid/app/Dialog;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ldev/palettelab/PaletteLabPanel;)V
-    .registers 3
+.method constructor <init>(Landroid/app/Dialog;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -33,10 +31,8 @@
     .end annotation
 
     .prologue
-    .line 84
-    iput-object p1, p0, Ldev/palettelab/PaletteDock$4;->val$host:Landroid/app/Activity;
-
-    iput-object p2, p0, Ldev/palettelab/PaletteDock$4;->val$panel:Ldev/palettelab/PaletteLabPanel;
+    .line 116
+    iput-object p1, p0, Ldev/palettelab/PaletteDock$4;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,19 +42,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 86
-    iget-object v0, p0, Ldev/palettelab/PaletteDock$4;->val$host:Landroid/app/Activity;
+    .line 117
+    iget-object v0, p0, Ldev/palettelab/PaletteDock$4;->val$dlg:Landroid/app/Dialog;
 
-    new-instance v1, Ldev/palettelab/PaletteDock$4$1;
+    invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    invoke-direct {v1, p0}, Ldev/palettelab/PaletteDock$4$1;-><init>(Ldev/palettelab/PaletteDock$4;)V
-
-    # invokes: Ldev/palettelab/PaletteDock;->snapshot(Landroid/app/Activity;Ldev/palettelab/PaletteDock$Result;)V
-    invoke-static {v0, v1}, Ldev/palettelab/PaletteDock;->access$000(Landroid/app/Activity;Ldev/palettelab/PaletteDock$Result;)V
-
-    .line 92
     return-void
 .end method
